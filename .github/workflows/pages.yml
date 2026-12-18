@@ -24,7 +24,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
-      - name: Site tests (guards: no card number, no third-party code)
+      - name: "Site tests (guards: no card number, no third-party code)"
         run: python3 -m unittest discover -s tests
       - name: Live plaque numbers
         run: python3 tools/fetch_stats.py docs/stats.json
