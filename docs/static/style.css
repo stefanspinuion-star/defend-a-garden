@@ -18,6 +18,13 @@
   --honey: #F3D38A;
   --cream: #FFF3DC;
   --rust: #B5532E;
+  --dusk: #5A3420;           /* the home page's walk from sunset to midnight: dusk, plum, deep, abyss */
+  --plum: #4A2A3A;
+  --deep: #1C1F40;
+  --abyss: #0A0D22;
+  --paper: #F3E6C8;          /* Fennick's diary (the story page): ink on paper */
+  --ink: #3B2A1A;
+  --ink-red: #8E2C1E;
   --muted: #CFC4AC;          /* cream dimmed, for secondary text on night */
   --panel: rgb(27 26 20 / .78);
   --panel-solid: #24221A;
@@ -218,6 +225,72 @@ details.chapter[open] summary h2::after { content: " ▴"; }
 .secret .hint { font-family: var(--serif); font-size: 1.2rem; color: var(--cream); }
 .story-open { font-family: var(--serif); font-size: 1.25rem; font-style: italic; color: var(--cream); max-width: 52ch; }
 
+/* home: the page walks from sunset to midnight (look A, user's choice 18.12.2026): the sky deepens down the page,
+   stars and a moon come out, fireflies wake. Plain gradient, so every browser shows it; nothing follows the scroll. */
+.dusk-run { position: relative; isolation: isolate;
+  background: linear-gradient(180deg, var(--night) 0, var(--dusk) 14%, var(--plum) 38%, var(--deep) 60%, var(--abyss) 82%); }
+.dusk-run .card { background: rgb(12 11 20 / .6); }  /* neutral glass: the sky shows through, warm or night alike */
+.night-sky { position: absolute; inset: 42% 0 0; z-index: -1; pointer-events: none; overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%); mask-image: linear-gradient(180deg, transparent, #000 22%); }
+.night-sky::before, .night-sky::after { content: ""; position: absolute; inset: 0; background-repeat: repeat; }
+.night-sky::before { background-image:
+    radial-gradient(1.6px 1.6px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 38% 8%, #fff, transparent),
+    radial-gradient(1.4px 1.4px at 64% 30%, #FFF6D8, transparent), radial-gradient(1px 1px at 86% 12%, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 24% 62%, #fff, transparent), radial-gradient(1px 1px at 72% 74%, #fff, transparent),
+    radial-gradient(1.6px 1.6px at 48% 88%, #E4E9FF, transparent);
+  background-size: 260px 300px; }
+.night-sky::after { background-image:
+    radial-gradient(1.8px 1.8px at 30% 40%, #fff, transparent), radial-gradient(1.2px 1.2px at 80% 55%, #E4E9FF, transparent),
+    radial-gradient(1.4px 1.4px at 55% 15%, #fff, transparent);
+  background-size: 410px 380px; animation: twinkle 5s ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: .25; } to { opacity: 1; } }
+.moon { position: absolute; top: 14%; right: 7%; width: 56px; height: 56px; border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%, #FFFDF2, #E9E6F7 60%, #CFCBE6);
+  box-shadow: 0 0 40px 10px rgb(196 205 255 / .28), 0 0 120px 40px rgb(120 140 255 / .12); }
+.fireflies i { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #FFF3A6;
+  box-shadow: 0 0 10px 3px rgb(255 226 107 / .7); opacity: 0; animation: firefly 9s ease-in-out infinite; }
+@keyframes firefly { 0%, 100% { opacity: 0; transform: translate3d(0, 0, 0); } 30% { opacity: .95; }
+  50% { transform: translate3d(18px, -26px, 0); } 70% { opacity: .8; } 85% { transform: translate3d(-12px, -8px, 0); } }
+.fireflies i:nth-child(1) { left: 8%; top: 20%; } .fireflies i:nth-child(2) { left: 22%; top: 48%; animation-delay: -2s; animation-duration: 11s; }
+.fireflies i:nth-child(3) { left: 41%; top: 30%; animation-delay: -5s; } .fireflies i:nth-child(4) { left: 58%; top: 64%; animation-delay: -1s; animation-duration: 12s; }
+.fireflies i:nth-child(5) { left: 77%; top: 38%; animation-delay: -7s; } .fireflies i:nth-child(6) { left: 90%; top: 72%; animation-delay: -3s; animation-duration: 10s; }
+.fireflies i:nth-child(7) { left: 14%; top: 82%; animation-delay: -6s; } .fireflies i:nth-child(8) { left: 33%; top: 70%; animation-delay: -4s; animation-duration: 13s; }
+.fireflies i:nth-child(9) { left: 51%; top: 86%; animation-delay: -8s; } .fireflies i:nth-child(10) { left: 68%; top: 22%; animation-delay: -2.5s; }
+.fireflies i:nth-child(11) { left: 84%; top: 90%; animation-delay: -5.5s; animation-duration: 12s; } .fireflies i:nth-child(12) { left: 4%; top: 56%; animation-delay: -9s; }
+
+/* hero lanterns (static/js/lanterns.js): a tap lights one; hidden without JavaScript */
+.lanterns { position: absolute; z-index: 3; top: 0; right: clamp(12px, 5vw, 64px); display: flex; gap: clamp(14px, 3vw, 30px);
+  align-items: flex-start; flex-wrap: wrap; justify-content: flex-end; max-width: 300px; }
+.lanterns[hidden] { display: none; }
+.lantern { position: relative; width: 44px; height: 96px; padding: 0; border: 0; background: none; cursor: pointer; }
+.lantern:nth-of-type(2) { height: 128px; } .lantern:nth-of-type(3) { height: 80px; }
+.lantern::before { content: ""; position: absolute; left: 21px; top: 0; bottom: 46px; width: 2px; background: rgb(255 243 220 / .45); }
+.lantern::after { content: ""; position: absolute; left: 7px; bottom: 0; width: 30px; height: 44px; border-radius: 10px 10px 14px 14px;
+  background: linear-gradient(180deg, #3a3020, #241e14); border: 2px solid rgb(243 211 138 / .55);
+  box-shadow: inset 0 0 10px rgb(232 169 60 / .25); transition: background .4s ease, box-shadow .4s ease; }
+.lantern[aria-pressed="true"]::after { background: radial-gradient(circle at 50% 45%, #FFF8D6, #FFC24A 55%, #C46A1A);
+  box-shadow: 0 0 28px 10px rgb(255 194 74 / .55), 0 0 80px 24px rgb(255 160 60 / .25); }
+.lantern-hint { order: 9; flex-basis: 100%; text-align: right; margin: 6px 0 0; white-space: nowrap; font-size: .85rem; font-weight: 700; color: var(--cream);
+  text-shadow: 0 1px 8px rgb(0 0 0 / .8); }
+.lanterns.all-lit .lantern-hint { color: var(--honey); }
+@media (max-width: 720px) { .lanterns { right: 12px; } .lantern { height: 76px; }
+  .lantern:nth-of-type(2) { height: 100px; } .lantern:nth-of-type(3) { height: 64px; } }
+
+/* the story page: Fennick's diary - pages of paper with ink, photos pinned like prints (look A + B detail) */
+.page-story .chapter.card { background: var(--paper); color: var(--ink); border: 0; border-radius: 6px 14px 14px 6px;
+  background-image: repeating-linear-gradient(180deg, transparent 0 31px, rgb(59 42 26 / .08) 31px 32px);
+  box-shadow: inset 6px 0 0 rgb(142 44 30 / .35), var(--shadow); }
+.page-story .chapter.card:nth-child(even) { transform: rotate(.35deg); }
+.page-story .chapter.card:nth-child(odd) { transform: rotate(-.35deg); }
+.page-story .chapter h2, .page-story .chapter p { color: var(--ink); }
+.page-story .chapter .prose p { font-family: var(--serif); font-size: 1.15rem; }
+.page-story .chapter .eyebrow { color: var(--ink-red); }
+.page-story details.chapter summary h2::after { color: var(--ink-red); }
+.page-story .chapter img { background: #fff; padding: 8px 8px 22px; border-radius: 3px; transform: rotate(-1.2deg);
+  box-shadow: 0 6px 16px rgb(59 42 26 / .35); }
+.page-story .chapter a { color: var(--ink-red); }
+.page-story .chapter :focus-visible { outline-color: var(--ink-red); }
+
 /* thanks */
 .way { display: flex; flex-direction: column; gap: 6px; }
 .way .btn { align-self: flex-start; margin-top: auto; }
@@ -249,4 +322,7 @@ details.chapter[open] summary h2::after { content: " ▴"; }
   body::before { animation: none; }
   .slide img, .slide.on img { transition: none; transform: none; }
   .btn { transition: none; }
+  .night-sky::after, .fireflies i { animation: none; }
+  .fireflies i { opacity: .7; }
+  .lantern::after { transition: none; }
 }

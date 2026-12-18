@@ -88,7 +88,10 @@ class LookTest(unittest.TestCase):
     tokens = dict(re.findall(r"--([a-z-]+):\s*(#[0-9A-Fa-f]{6})", css))
     # text colour, background, minimum ratio (WCAG AA: 4.5 body text)
     PAIRS = [("cream", "night", 4.5), ("honey", "night", 4.5), ("muted", "night", 4.5), ("cream", "panel-solid", 4.5),
-             ("muted", "panel-solid", 4.5), ("night", "amber", 4.5), ("night", "honey", 4.5), ("night", "leaf", 4.5)]
+             ("muted", "panel-solid", 4.5), ("night", "amber", 4.5), ("night", "honey", 4.5), ("night", "leaf", 4.5),
+             # the home page's sky (look A) under cream and honey text, the story page's ink on paper
+             ("cream", "dusk", 4.5), ("honey", "dusk", 4.5), ("muted", "dusk", 4.5), ("cream", "plum", 4.5),
+             ("honey", "plum", 4.5), ("muted", "plum", 4.5), ("ink", "paper", 4.5), ("ink-red", "paper", 4.5)]
 
     def test_palette_contrast(self):
         for fg, bg, need in self.PAIRS:

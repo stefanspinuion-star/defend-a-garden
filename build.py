@@ -29,6 +29,7 @@ def body_index(lang: str) -> str:
     return f"""
 <section class="hero">
   {hero_slides(lang, p, t["hero_pause"])}
+  {lanterns(t, p)}
   <div class="hero-inner wrap">
     <p class="eyebrow">{e(t["hero_eyebrow"])}</p>
     <h1>{e(t["hero_title"])}</h1>
@@ -40,6 +41,8 @@ def body_index(lang: str) -> str:
     <script src="{p}static/js/stats.js" defer></script>
   </div>
 </section>
+<div class="dusk-run">
+<div class="night-sky" aria-hidden="true"><span class="moon"></span><span class="fireflies">{"<i></i>" * 12}</span></div>
 <section class="wrap">
   <div class="section-head"><h2>{e(t["latest_title"])}</h2>
     <a href="{href(lang, 'news', lang)}">{e(t["all_news"])} →</a></div>
@@ -62,7 +65,16 @@ def body_index(lang: str) -> str:
     <a class="btn btn-ghost" href="{e(SITE["community"])}" rel="noopener">{e(t["community"])}</a>
     <a class="btn btn-ghost" href="{e(SITE["discord"])}" rel="noopener">Discord</a>
     <a class="btn btn-ghost" href="{e(SITE["bluesky"])}" rel="noopener">Bluesky</a></div>
-</section>"""
+</section>
+</div>"""
+
+
+def lanterns(t: dict, p: str) -> str:
+    """Three lanterns hanging over the hero that a tap lights (static/js/lanterns.js); hidden without JavaScript."""
+    lamps = "".join(f'<button class="lantern" type="button" aria-pressed="false" aria-label="{e(t["lantern_label"])}"></button>'
+                    for _ in range(3))
+    return (f'<div class="lanterns" hidden data-done="{e(t["lantern_done"])}"><p class="lantern-hint">{e(t["lantern_hint"])}</p>'
+            f'{lamps}</div><script src="{p}static/js/lanterns.js" defer></script>')
 
 
 def ugc_block(lang: str) -> str:
