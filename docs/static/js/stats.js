@@ -4,7 +4,7 @@
   var box = document.querySelector(".plaque");
   if (!box || !window.fetch) return;
   fetch(box.getAttribute("data-src"), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (s) {
-    if (!s || !s.at || Date.now() - Date.parse(s.at) > 3 * 3600 * 1000) return;
+    if (!s || !s.at || typeof s.visits !== "number" || typeof s.playing !== "number" || Date.now() - Date.parse(s.at) > 3 * 3600 * 1000) return;
     var fmt = new Intl.NumberFormat(document.documentElement.lang);
     var parts = [];
     if (s.playing > 0) parts.push(box.getAttribute("data-playing").replace("{n}", fmt.format(s.playing)));

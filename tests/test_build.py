@@ -240,6 +240,14 @@ class AlmanacTest(unittest.TestCase):
             self.assertFalse((out / "almanac.html").exists())
 
 
+class BuildGuardTest(unittest.TestCase):
+    def test_build_refuses_non_https_link_in_content(self):
+        with unittest.mock.patch.object(build, "NEWS", [dict(build.NEWS[0], discord="javascript:x")]), \
+                tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(SystemExit):
+                build.build(out=Path(tmp) / "docs")
+
+
 class HomeStoreTest(unittest.TestCase):
     def test_home_order(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -277,6 +285,22 @@ class GuardTest(unittest.TestCase):
     def test_card_number_caught(self):
         self.assertTrue(guards.card_numbers("pay to 4111 1111 1111 1111 please"))
         self.assertTrue(guards.card_numbers("4111-1111-1111-1111"))
+
+    def test_card_number_evasions_caught(self):
+        for text in ("4111  1111  1111  1111", "4111\u00a01111\u00a01111\u00a01111", "4111.1111.1111.1111",
+                     "4111&nbsp;1111&nbsp;1111&nbsp;1111", "card4111111111111111"):
+            self.assertTrue(guards.card_numbers(text), text)
+        self.assertTrue(guards.check_json('{"a": "4111\\u00a01111\\u00a01111\\u00a01111"}', "x"))
+
+    def test_spaced_iban_is_not_a_card(self):
+        for n in range(100):  # many IBANs: none may trip the card check
+            iban = f"MD{n:02d}AG00{n:04d}{n * 7919 % 10**12:012d}"
+            spaced = " ".join(iban[i:i + 4] for i in range(0, 24, 4))
+            self.assertFalse(guards.card_numbers(spaced), spaced)
+
+    def test_urls_https_only(self):
+        self.assertTrue(guards.check_url("javascript:alert(1)", "x"))
+        self.assertFalse(guards.check_url("https://ko-fi.com/x", "x"))
 
     def test_ids_and_iban_pass(self):
         self.assertFalse(guards.card_numbers("game 109195400982131 pass 2067307731"))  # not Luhn-valid ids

@@ -13,8 +13,10 @@ _EXTERNAL_LINK = re.compile(r'<link\b(?=[^>]*\brel="(?:stylesheet|preload|module
 _IFRAME = re.compile(r"<iframe\b", re.I)
 _IMG = re.compile(r"<img\b[^>]*>", re.I)
 _GIF = re.compile(r'(?:src|srcset|href)="[^"]*\.gif\b', re.I)
-_DIGIT_RUN = re.compile(r"(?<![\dA-Za-z])\d(?:[ -]?\d){12,18}(?!\d)")
+_SEP = r"(?:[\s\u00a0.\-]|&nbsp;){0,2}"
+_DIGIT_RUN = re.compile(rf"(?<!\d)\d(?:{_SEP}\d){{12,18}}(?!\d)")
 IBAN_MD = re.compile(r"MD\d{2}[A-Z0-9]{20}")
+_IBAN_LOOSE = re.compile(r"MD\d{2}(?:[\s\u00a0]?[A-Z0-9]){20}")
 
 
 def luhn_ok(digits: str) -> bool:
@@ -32,11 +34,32 @@ def luhn_ok(digits: str) -> bool:
 def card_numbers(text: str) -> list[str]:
     """Digit runs that look like a payment card: 13-19 digits (spaces or dashes allowed) passing Luhn."""
     found = []
+    text = _IBAN_LOOSE.sub(" ", text)  # a written-out IBAN is allowed; its digit groups are not a card
     for m in _DIGIT_RUN.finditer(text):
-        digits = re.sub(r"[ -]", "", m.group())
+        digits = re.sub(r"\D", "", m.group().replace("&nbsp;", ""))
         if 13 <= len(digits) <= 19 and luhn_ok(digits):
             found.append(m.group())
     return found
+
+
+def _strings(value) -> list[str]:
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, dict):
+        value = list(value.values())
+    if isinstance(value, list):
+        return [s for v in value for s in _strings(v)]
+    return []
+
+
+def check_json(text: str, name: str) -> list[str]:
+    """A content file: the raw text and every decoded string (escapes like \\u00a0 no longer split a number)."""
+    import json
+    return check_text(text + "|" + "|".join(_strings(json.loads(text))), name)
+
+
+def check_url(url: str, name: str) -> list[str]:
+    return [] if not url or url.startswith("https://") else [f"{name}: link must start with https:// ({url[:40]})"]
 
 
 def check_text(text: str, name: str) -> list[str]:

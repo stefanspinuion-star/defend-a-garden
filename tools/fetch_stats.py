@@ -1,7 +1,7 @@
 """Write the live plaque's numbers (players now, visits) to a JSON file the site reads from its own host.
 
 The Roblox games API has no CORS, so the browser cannot ask it; the Pages workflow runs this every 30 minutes
-before it deploys docs/. On any failure the old file stays (or none is written) and the plaque simply hides.
+before it deploys docs/. On any failure no file is written (the checkout is clean) and the plaque simply hides.
 Run:  python tools/fetch_stats.py docs/stats.json      Standard library only.
 """
 from __future__ import annotations

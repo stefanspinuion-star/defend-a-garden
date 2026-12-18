@@ -23,7 +23,7 @@ def slide(s: dict, lang: str, p: str, first: bool) -> str:
             f'<source media="(max-aspect-ratio: 3/4)" type="image/webp" srcset="{base}-m.webp">'
             f'<source type="image/avif" srcset="{land["avif"]}" sizes="100vw">'
             f'<source type="image/webp" srcset="{land["webp"]}" sizes="100vw">'
-            f'<img src="{base}-1280.webp" alt="{e(s[lang])}" width="1920" height="1080" style="object-position: {s["pos"]}"{extra}>'
+            f'<img src="{base}-1280.webp" alt="{e(s[lang])}" width="1920" height="1080" style="object-position: {e(s["pos"])}"{extra}>'
             f"</picture>")
 
 

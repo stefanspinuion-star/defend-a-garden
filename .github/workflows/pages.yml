@@ -1,5 +1,6 @@
 # Publish docs/ to GitHub Pages, adding the live plaque's stats.json (players now, visits) on the way.
 # Runs on every push to main and every 30 minutes, so the numbers stay fresh without commits.
+# Scheduled runs pause after 60 days without repository activity; any push wakes them.
 # Needs: Settings -> Pages -> Source = "GitHub Actions" (one-time switch from "Deploy from a branch").
 name: pages
 on:
@@ -23,6 +24,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
+      - name: Site tests (guards: no card number, no third-party code)
+        run: python3 -m unittest discover -s tests
       - name: Live plaque numbers
         run: python3 tools/fetch_stats.py docs/stats.json
       - uses: actions/configure-pages@v5

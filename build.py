@@ -8,11 +8,12 @@ from __future__ import annotations
 
 import re
 import shutil
+import sys
 from pathlib import Path
 
 from sitegen.common import (CONTENT, LANGS, NAV, NEWS, OUT, PAGES, ROOT, SITE, T, e, fmt_date, href, page_path,
                             paras, play_button, prefix, rich)
-from sitegen import almanac, lore, posts, thanks
+from sitegen import almanac, guards, lore, posts, thanks
 from sitegen.hero import hero_slides
 from sitegen.look import shell
 
@@ -88,8 +89,8 @@ def body_store(lang: str) -> str:
             f'<article class="card pass"><img src="{p}static/img/{ps["img"]}" alt="" width="96" height="96" loading="lazy">'
             f'<div><h3>{e(loc["name"])}</h3><p>{rich(loc["what"])}</p>'
             f'<p class="free">{e(t["free_path"])}: {rich(loc["free"])}</p>'
-            f'<p class="price">{ps["price"]} R$</p>'
-            f'<a class="btn btn-small" href="https://www.roblox.com/game-pass/{ps["id"]}" rel="noopener">'
+            f'<p class="price">{int(ps["price"])} R$</p>'
+            f'<a class="btn btn-small" href="https://www.roblox.com/game-pass/{int(ps["id"])}" rel="noopener">'
             f'{e(t["view_on_roblox"])}</a></div></article>')
     products = "".join(
         f'<li><strong>{e(t["products"][pr["key"]]["name"])}</strong> — {pr["price"]} R$. '
@@ -161,7 +162,24 @@ def body_privacy(lang: str) -> str:
 BODIES = {"almanac": almanac.body_almanac, "story": lore.body_story, "secrets": lore.body_secrets, "thanks": thanks.body_thanks, "index": body_index, "news": lambda lang: posts.body_news(lang, NEWS), "store": body_store, "roadmap": body_roadmap,
           "codes": body_codes, "press": body_press, "privacy": body_privacy}
 
+def check_sources() -> list[str]:
+    """Guards on the content before anything is written: no card numbers, only https links."""
+    from sitegen import guards
+    problems = []
+    for f in sorted(CONTENT.rglob("*.json")):
+        problems += guards.check_json(f.read_text(encoding="utf-8"), f.name)
+    for key in ("playUrl", "gameUrl", "community", "bluesky", "discord"):
+        problems += guards.check_url(SITE.get(key, ""), f"site.json {key}")
+    problems += guards.check_url(thanks.DONATE.get("kofi", ""), "site.json donate.kofi")
+    for n in NEWS:
+        problems += guards.check_url(n.get("discord", ""), f"news {n['id']} discord")
+    return problems
+
+
 def build(out: Path = OUT) -> list[str]:
+    problems = check_sources()
+    if problems:
+        sys.exit("build stopped:\n" + "\n".join(problems))
     if out.exists():
         shutil.rmtree(out)
     shutil.copytree(ROOT / "static", out / "static")
@@ -171,7 +189,11 @@ def build(out: Path = OUT) -> list[str]:
         for page in PAGES + lore.pages() + (["almanac"] if almanac.enabled() else []) + (["thanks"] if thanks.enabled() else []):
             path = out / page_path(lang, page)
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(shell(lang, page, BODIES[page](lang)), encoding="utf-8")
+            html = shell(lang, page, BODIES[page](lang))
+            bad = guards.check_page(html, page_path(lang, page))
+            if bad:
+                sys.exit("build stopped:\n" + "\n".join(bad))
+            path.write_text(html, encoding="utf-8")
             urls.append(f'{SITE["siteUrl"]}/{page_path(lang, page)}'.replace("/index.html", "/"))
         for n in NEWS:
             page = posts.post_page(n)

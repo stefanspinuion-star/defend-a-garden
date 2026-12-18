@@ -110,6 +110,7 @@ section.wrap { padding-block: clamp(40px, 7vw, 88px) 0; }
   border: 2px solid rgb(255 243 220 / .6); background: rgb(27 26 20 / .55); cursor: pointer; display: grid; place-items: center; }
 .hero-pause span::before { content: "❚❚"; color: var(--cream); font-size: 13px; letter-spacing: -1px; }
 .hero.paused .hero-pause span::before { content: "▶"; font-size: 15px; margin-left: 3px; }
+.hero-pause[hidden] { display: none; }
 .hero-pause:hover { background: rgb(27 26 20 / .8); }
 .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(90deg, rgb(27 26 20 / .82) 0%, rgb(27 26 20 / .45) 40%, rgb(27 26 20 / 0) 68%),
