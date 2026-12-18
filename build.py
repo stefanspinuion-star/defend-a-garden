@@ -24,10 +24,6 @@ def body_index(lang: str) -> str:
     features = "".join(
         f'<article class="card feature"><h3>{e(f["title"])}</h3><p>{rich(f["text"])}</p></article>'
         for f in t["features"])
-    gallery = "".join(
-        f'<figure><img src="{p}static/img/{g["img"]}.webp" alt="{e(g["alt"])}" loading="lazy" '
-        f'width="1216" height="684"><figcaption>{e(g["alt"])}</figcaption></figure>'
-        for g in t["gallery"])
     latest = "".join(posts.card(n, lang) for n in NEWS[:3])
     return f"""
 <section class="hero">
@@ -43,6 +39,11 @@ def body_index(lang: str) -> str:
     <script src="{p}static/js/stats.js" defer></script>
   </div>
 </section>
+<section class="wrap">
+  <div class="section-head"><h2>{e(t["latest_title"])}</h2>
+    <a href="{href(lang, 'news', lang)}">{e(t["all_news"])} →</a></div>
+  <div class="news-list">{latest}</div>
+</section>
 <section class="wrap story">
   <h2>{e(t["story_title"])}</h2>
   {paras(t["story"])}
@@ -50,15 +51,6 @@ def body_index(lang: str) -> str:
 <section class="wrap">
   <h2>{e(t["features_title"])}</h2>
   <div class="grid3">{features}</div>
-</section>
-<section class="wrap">
-  <h2>{e(t["gallery_title"])}</h2>
-  <div class="gallery">{gallery}</div>
-</section>
-<section class="wrap">
-  <div class="section-head"><h2>{e(t["latest_title"])}</h2>
-    <a href="{href(lang, 'news', lang)}">{e(t["all_news"])} →</a></div>
-  <div class="news-list">{latest}</div>
 </section>
 {almanac.teaser(lang)}
 {lore.teaser(lang)}
@@ -70,6 +62,21 @@ def body_index(lang: str) -> str:
     <a class="btn btn-ghost" href="{e(SITE["discord"])}" rel="noopener">Discord</a>
     <a class="btn btn-ghost" href="{e(SITE["bluesky"])}" rel="noopener">Bluesky</a></div>
 </section>"""
+
+
+def ugc_block(lang: str) -> str:
+    """Avatar items made for the game, shown with their Robux price and a link to their Roblox page. Nothing is sold here."""
+    items = SITE.get("ugc") or []
+    if not items:
+        return ""
+    t, p = T[lang], prefix(lang)
+    cards = "".join(
+        f'<article class="card pass"><img src="{p}static/img/{e(u["img"])}" alt="" width="96" height="96" loading="lazy">'
+        f'<div><h3>{e(t["ugc"][u["key"]]["name"])}</h3><p>{rich(t["ugc"][u["key"]]["what"])}</p>'
+        f'<p class="price">{int(u["price"])} R$</p>'
+        f'<a class="btn btn-small" href="https://www.roblox.com/catalog/{int(u["id"])}" rel="noopener">{e(t["view_on_roblox"])}</a></div></article>'
+        for u in items)
+    return f'<section class="wrap" id="ugc"><h2>{e(t["ugc_title"])}</h2><p>{rich(t["ugc_lede"])}</p><div class="grid2">{cards}</div></section>'
 
 
 def body_store(lang: str) -> str:
@@ -91,6 +98,7 @@ def body_store(lang: str) -> str:
     return f"""
 <section class="wrap page-head"><h1>{e(t["store_title"])}</h1><p class="lede">{rich(t["store_lede"])}</p></section>
 <section class="wrap"><div class="grid2">{''.join(passes)}</div></section>
+{ugc_block(lang)}
 <section class="wrap"><h2>{e(t["products_title"])}</h2><p>{rich(t["products_lede"])}</p><ul class="plain">{products}</ul>
 <p class="fine">{rich(t["store_fine"])}</p></section>"""
 

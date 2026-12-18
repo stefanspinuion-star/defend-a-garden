@@ -240,6 +240,39 @@ class AlmanacTest(unittest.TestCase):
             self.assertFalse((out / "almanac.html").exists())
 
 
+class HomeStoreTest(unittest.TestCase):
+    def test_home_order(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "docs"
+            build.build(out=out)
+            html = (out / "index.html").read_text("utf-8")
+            marks = ['class="hero"', 'class="card news"', 'class="wrap story"', 'class="wrap cta"']
+            pos = [html.index(m) for m in marks]
+            self.assertEqual(pos, sorted(pos))
+            self.assertNotIn('class="gallery"', html)
+
+    def test_ugc_block(self):
+        item = {"key": "lantern", "id": 123, "price": 75, "img": "icon.webp"}
+        words = {"name": "Fennick's lantern", "what": "On your back"}
+        with tempfile.TemporaryDirectory() as tmp, \
+                unittest.mock.patch.dict(build.SITE, {"ugc": [item]}), \
+                unittest.mock.patch.dict(build.T["en"], {"ugc": {"lantern": words}}), \
+                unittest.mock.patch.dict(build.T["ro"], {"ugc": {"lantern": words}}), \
+                unittest.mock.patch.dict(build.T["ru"], {"ugc": {"lantern": words}}):
+            out = Path(tmp) / "docs"
+            build.build(out=out)
+            html = (out / "store.html").read_text("utf-8")
+            self.assertIn("https://www.roblox.com/catalog/123", html)
+            self.assertIn("75 R$", html)
+        self.assertNotIn('id="ugc"', self.empty_store())
+
+    def empty_store(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "docs"
+            build.build(out=out)
+            return (out / "store.html").read_text("utf-8")
+
+
 class GuardTest(unittest.TestCase):
     def test_card_number_caught(self):
         self.assertTrue(guards.card_numbers("pay to 4111 1111 1111 1111 please"))
