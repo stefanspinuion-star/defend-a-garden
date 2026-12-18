@@ -35,6 +35,9 @@
   --sans: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   color-scheme: dark;
 }
+/* The site is dark already: said here and in <meta name="color-scheme"> (Chrome's auto dark mode then keeps out;
+   Samsung Internet's does not, see the lanterns). */
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; } }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; background: var(--night); }
 body {
@@ -233,22 +236,13 @@ details.chapter[open] summary h2::after { content: " ▴"; }
 .night-sky { position: absolute; inset: 42% 0 0; z-index: -1; pointer-events: none; overflow: hidden;
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%); mask-image: linear-gradient(180deg, transparent, #000 22%); }
 .night-sky::before, .night-sky::after { content: ""; position: absolute; inset: 0; background-repeat: repeat; }
-.night-sky::before { background-image:
-    radial-gradient(1.6px 1.6px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 38% 8%, #fff, transparent),
-    radial-gradient(1.4px 1.4px at 64% 30%, #FFF6D8, transparent), radial-gradient(1px 1px at 86% 12%, #fff, transparent),
-    radial-gradient(1.2px 1.2px at 24% 62%, #fff, transparent), radial-gradient(1px 1px at 72% 74%, #fff, transparent),
-    radial-gradient(1.6px 1.6px at 48% 88%, #E4E9FF, transparent);
-  background-size: 260px 300px; }
-.night-sky::after { background-image:
-    radial-gradient(1.8px 1.8px at 30% 40%, #fff, transparent), radial-gradient(1.2px 1.2px at 80% 55%, #E4E9FF, transparent),
-    radial-gradient(1.4px 1.4px at 55% 15%, #fff, transparent);
-  background-size: 410px 380px; animation: twinkle 5s ease-in-out infinite alternate; }
+.night-sky::before { background-image: url(img/sky/stars-a.svg); }
+.night-sky::after { background-image: url(img/sky/stars-b.svg); animation: twinkle 5s ease-in-out infinite alternate; }
 @keyframes twinkle { from { opacity: .25; } to { opacity: 1; } }
 .moon { position: absolute; top: 14%; right: 7%; width: 56px; height: 56px; border-radius: 50%;
-  background: radial-gradient(circle at 38% 38%, #FFFDF2, #E9E6F7 60%, #CFCBE6);
+  background: url(img/sky/moon.svg) center / 100% no-repeat;
   box-shadow: 0 0 40px 10px rgb(196 205 255 / .28), 0 0 120px 40px rgb(120 140 255 / .12); }
-.fireflies i { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #FFF3A6;
-  box-shadow: 0 0 10px 3px rgb(255 226 107 / .7); opacity: 0; animation: firefly 9s ease-in-out infinite; }
+.fireflies i { position: absolute; width: 16px; height: 16px; background: url(img/sky/firefly.svg) center / 100% no-repeat; opacity: 0; animation: firefly 9s ease-in-out infinite; }
 @keyframes firefly { 0%, 100% { opacity: 0; transform: translate3d(0, 0, 0); } 30% { opacity: .95; }
   50% { transform: translate3d(18px, -26px, 0); } 70% { opacity: .8; } 85% { transform: translate3d(-12px, -8px, 0); } }
 .fireflies i:nth-child(1) { left: 8%; top: 20%; } .fireflies i:nth-child(2) { left: 22%; top: 48%; animation-delay: -2s; animation-duration: 11s; }
@@ -258,9 +252,11 @@ details.chapter[open] summary h2::after { content: " ▴"; }
 .fireflies i:nth-child(9) { left: 51%; top: 86%; animation-delay: -8s; } .fireflies i:nth-child(10) { left: 68%; top: 22%; animation-delay: -2.5s; }
 .fireflies i:nth-child(11) { left: 84%; top: 90%; animation-delay: -5.5s; animation-duration: 12s; } .fireflies i:nth-child(12) { left: 4%; top: 56%; animation-delay: -9s; }
 
-/* hero lanterns (static/js/lanterns.js): a tap lights one; hidden without JavaScript */
+/* hero lanterns (static/js/lanterns.js): a tap lights one; hidden without JavaScript.
+   Lit lantern, moon, stars and fireflies are SVG pictures: Samsung Internet's forced dark mode turned the same
+   CSS gradients dark red on the tablet (18.12.2026) and ignores color-scheme; it leaves images alone. */
 .lanterns { position: absolute; z-index: 3; top: 0; right: clamp(12px, 5vw, 64px); display: flex; gap: clamp(14px, 3vw, 30px);
-  align-items: flex-start; flex-wrap: wrap; justify-content: flex-end; max-width: 300px; }
+  align-items: flex-start; flex-wrap: wrap; justify-content: flex-end; max-width: 340px; }
 .lanterns[hidden] { display: none; }
 .lantern { position: relative; width: 44px; height: 96px; padding: 0; border: 0; background: none; cursor: pointer; }
 .lantern:nth-of-type(2) { height: 128px; } .lantern:nth-of-type(3) { height: 80px; }
@@ -268,11 +264,11 @@ details.chapter[open] summary h2::after { content: " ▴"; }
 .lantern::after { content: ""; position: absolute; left: 7px; bottom: 0; width: 30px; height: 44px; border-radius: 10px 10px 14px 14px;
   background: linear-gradient(180deg, #3a3020, #241e14); border: 2px solid rgb(243 211 138 / .55);
   box-shadow: inset 0 0 10px rgb(232 169 60 / .25); transition: background .4s ease, box-shadow .4s ease; }
-.lantern[aria-pressed="true"]::after { background: radial-gradient(circle at 50% 45%, #FFF8D6, #FFC24A 55%, #C46A1A);
+.lantern[aria-pressed="true"]::after { background: url(img/sky/lantern-lit.svg) center / 100% 100% no-repeat;
   box-shadow: 0 0 28px 10px rgb(255 194 74 / .55), 0 0 80px 24px rgb(255 160 60 / .25); }
-.lantern-hint { order: 9; flex-basis: 100%; text-align: right; margin: 6px 0 0; white-space: nowrap; font-size: .85rem; font-weight: 700; color: var(--cream);
-  text-shadow: 0 1px 8px rgb(0 0 0 / .8); }
-.lanterns.all-lit .lantern-hint { color: var(--honey); }
+.lantern-hint { order: 9; margin: 6px 0 0 auto; white-space: nowrap; font-size: .85rem; font-weight: 700; color: var(--cream);
+  background: rgb(27 26 20 / .72); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
+.lanterns.all-lit .lantern-hint { border-color: rgb(255 194 74 / .7); }
 @media (max-width: 720px) { .lanterns { right: 12px; } .lantern { height: 76px; }
   .lantern:nth-of-type(2) { height: 100px; } .lantern:nth-of-type(3) { height: 64px; } }
 

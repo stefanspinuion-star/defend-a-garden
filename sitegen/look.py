@@ -46,6 +46,7 @@ def shell(lang: str, page: str, body: str, meta: dict | None = None) -> str:
 <meta property="og:url" content="{canonical}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1B1A14">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="{p}static/img/favicon.png">
 <link rel="stylesheet" href="{p}static/style.css">
 </head>
