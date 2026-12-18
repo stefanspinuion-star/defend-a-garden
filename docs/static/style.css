@@ -199,6 +199,11 @@ summary { cursor: pointer; color: var(--honey); font-weight: 700; min-height: 44
 .rm h3 { margin: 10px 0 4px; }
 .rm p { margin: 0; color: var(--muted); }
 
+/* almanac */
+.alm h3 { color: var(--honey); margin-bottom: .3em; }
+.alm p { margin-bottom: .5em; }
+.alm .facts-line { font-size: .9rem; color: var(--muted); margin: 0; }
+
 /* story, secrets */
 .lore { display: grid; gap: 18px; max-width: 860px; }
 .chapter h2 { margin: 0; font-size: 1.6rem; }

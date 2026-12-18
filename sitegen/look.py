@@ -1,7 +1,7 @@
 """The page shell: head, header with navigation and languages, footer."""
 from __future__ import annotations
 
-from . import lore, thanks
+from . import almanac, lore, thanks
 from .common import LANGS, NAV, SITE, T, e, href, page_path, play_button, prefix
 
 
@@ -22,7 +22,7 @@ def shell(lang: str, page: str, body: str, meta: dict | None = None) -> str:
         for l in LANGS)
     nav = "".join(
         f'<a href="{href(lang, n, lang, page)}"{" aria-current=\"page\"" if n == section else ""}>{e(t["nav"][n])}</a>'
-        for n in NAV[:2] + (['story'] if lore.STORY else []) + NAV[2:])
+        for n in NAV[:2] + (['story'] if lore.STORY else []) + (['almanac'] if almanac.enabled() else []) + NAV[2:])
     langs = "".join(
         f'<a href="{href(l, page, lang, page)}" hreflang="{l}" lang="{l}"{" aria-current=\"true\"" if l == lang else ""}>{l.upper()}</a>'
         for l in LANGS)

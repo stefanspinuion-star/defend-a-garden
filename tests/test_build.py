@@ -213,6 +213,33 @@ class LoreTest(unittest.TestCase):
         self.assertNotIn('id="lore"', (out / "index.html").read_text("utf-8"))
 
 
+class AlmanacTest(unittest.TestCase):
+    def test_from_game_data(self):
+        import json
+        from sitegen import almanac
+        data = json.loads((ROOT / "tests" / "data" / "almanac.json").read_text("utf-8"))
+        with tempfile.TemporaryDirectory() as tmp, unittest.mock.patch.object(almanac, "DATA", data):
+            out = Path(tmp) / "docs"
+            urls = build.build(out=out)
+            for lang in build.LANGS:
+                html = (out / build.page_path(lang, "almanac")).read_text("utf-8")
+                count = sum(len(data[s]) for s in almanac.SECTIONS)
+                self.assertEqual(html.count('class="card alm"'), count)
+                self.assertNotIn('id="craft"', html)  # empty section hidden
+                home = (out / build.page_path(lang, "index")).read_text("utf-8")
+                self.assertEqual(home.count('class="card alm"'), 3)
+            self.assertIn("grows in 3 min", (out / "almanac.html").read_text("utf-8"))
+            self.assertIn("6 picks per seed", (out / "almanac.html").read_text("utf-8"))
+            self.assertTrue(any(u.endswith("/almanac.html") for u in urls))
+
+    def test_no_data_no_page(self):
+        from sitegen import almanac
+        with tempfile.TemporaryDirectory() as tmp, unittest.mock.patch.object(almanac, "DATA", {}):
+            out = Path(tmp) / "docs"
+            build.build(out=out)
+            self.assertFalse((out / "almanac.html").exists())
+
+
 class GuardTest(unittest.TestCase):
     def test_card_number_caught(self):
         self.assertTrue(guards.card_numbers("pay to 4111 1111 1111 1111 please"))

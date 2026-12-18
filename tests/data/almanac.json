@@ -1,0 +1,105 @@
+{
+ "crops": [
+  {
+   "id": "carrot",
+   "name": {
+    "en": "Carrot",
+    "ro": "Carrot ro",
+    "ru": "Carrot ru"
+   },
+   "role": {
+    "en": "Quick and free",
+    "ro": "Quick and free ro",
+    "ru": "Quick and free ru"
+   },
+   "growSec": 60,
+   "seedPrice": 0,
+   "reward": 10,
+   "unlockWave": 0
+  },
+  {
+   "id": "pumpkin",
+   "name": {
+    "en": "Pumpkin",
+    "ro": "Pumpkin ro",
+    "ru": "Pumpkin ru"
+   },
+   "role": {
+    "en": "Slow and rich",
+    "ro": "Slow and rich ro",
+    "ru": "Slow and rich ru"
+   },
+   "growSec": 180,
+   "seedPrice": 10,
+   "reward": 45,
+   "unlockWave": 3
+  },
+  {
+   "id": "berry",
+   "name": {
+    "en": "Berry",
+    "ro": "Berry ro",
+    "ru": "Berry ru"
+   },
+   "role": {
+    "en": "A bush",
+    "ro": "A bush ro",
+    "ru": "A bush ru"
+   },
+   "growSec": 90,
+   "seedPrice": 25,
+   "reward": 12,
+   "unlockWave": 5,
+   "picks": 6,
+   "regrowSec": 30
+  },
+  {
+   "id": "beet",
+   "name": {
+    "en": "Beet",
+    "ro": "Beet ro",
+    "ru": "Beet ru"
+   },
+   "role": {
+    "en": "Lure",
+    "ro": "Lure ro",
+    "ru": "Lure ru"
+   },
+   "growSec": 120,
+   "seedPrice": 30,
+   "reward": 12,
+   "unlockWave": 12
+  }
+ ],
+ "defenders": [
+  {
+   "id": "sprout",
+   "name": {
+    "en": "Sprout Shooter",
+    "ro": "Sprout Shooter ro",
+    "ru": "Sprout Shooter ru"
+   },
+   "text": {
+    "en": "Shoots seeds",
+    "ro": "Shoots seeds ro",
+    "ru": "Shoots seeds ru"
+   }
+  }
+ ],
+ "critters": [
+  {
+   "id": "classic",
+   "name": {
+    "en": "Nibbler",
+    "ro": "Nibbler ro",
+    "ru": "Nibbler ru"
+   },
+   "text": {
+    "en": "Runs for the Heart",
+    "ro": "Runs for the Heart ro",
+    "ru": "Runs for the Heart ru"
+   }
+  }
+ ],
+ "craft": []
+}
