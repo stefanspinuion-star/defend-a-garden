@@ -6,7 +6,7 @@
   "nav_label": "Main",
   "lang_label": "Language",
   "nav": {"index": "Home", "news": "News", "store": "Store", "roadmap": "Roadmap", "codes": "Codes", "press": "Press kit"},
-  "titles": {"index": "Home", "news": "News", "store": "Store", "roadmap": "Roadmap", "codes": "Codes", "press": "Press kit", "privacy": "Privacy"},
+  "titles": {"index": "Home", "news": "News", "store": "Store", "roadmap": "Roadmap", "codes": "Codes", "press": "Press kit", "privacy": "Privacy", "thanks": "Thank you"},
   "descriptions": {
     "index": "A cosy tower defense on Roblox with a mystery underneath: plant defenders, hold the Riot until dawn, and find the secrets old Fennick left behind.",
     "news": "Updates and devlog for Defend a Garden, a story-driven garden tower defense on Roblox.",
@@ -14,7 +14,8 @@
     "roadmap": "What is live in Defend a Garden now and what is coming next.",
     "codes": "Active Defend a Garden codes, checked by the developer, and how to redeem them.",
     "press": "Press kit for Defend a Garden: fact sheet, description, screenshots and icon.",
-    "privacy": "This website collects nothing: no cookies, no analytics, no accounts."
+    "privacy": "This website collects nothing: no cookies, no analytics, no accounts.",
+    "thanks": "The people who help the garden grow, and how a grown-up can support the game."
   },
   "hero_eyebrow": "A garden tower defense on Roblox",
   "hero_title": "The garden grows too fast. Every night, something comes for its Heart.",
@@ -135,6 +136,18 @@
     "Links to Roblox, Discord and Bluesky lead to those services, which have their own privacy policies. The game itself runs on Roblox under the Roblox Terms of Use and Privacy Policy."
   ],
   "updated": "Last updated",
+  "thanks_title": "Thank you",
+  "thanks_text": ["Defend a Garden is an independent game. Every night in the garden, every critter and every chapter of the story is made by hand, in the evenings.", "If you are a parent or a grown-up player and want to help the garden grow, you can do it here. It is never needed to play: everything in the game can still be earned for free.", "Every gift goes into new nights, new critters and new chapters. **Thank you** — it means more than any number on a page."],
+  "thanks_people": "The garden's friends",
+  "thanks_none": "The first name here could be yours. Names appear only with their owners' consent.",
+  "thanks_ways": "Ways to help",
+  "thanks_kofi": "A one-off gift by card or PayPal through Ko-fi, from any country.",
+  "thanks_mia": "Instant transfer from any bank app in Moldova: scan the code.",
+  "thanks_mia_alt": "QR code for an instant MIA transfer",
+  "thanks_iban": "A bank transfer for larger gifts.",
+  "thanks_copy": "Copy",
+  "thanks_copied": "Copied",
+  "thanks_fine": "Under 18? Please ask a parent first. Gifts are voluntary and buy nothing in the game; purchases happen only on Roblox.",
   "disclaimer": "Defend a Garden is an independent game made on Roblox. This site is not affiliated with or endorsed by Roblox Corporation.",
   "notfound_title": "This path is overgrown",
   "notfound_text": "The page you were looking for isn't here. Head back to the garden."

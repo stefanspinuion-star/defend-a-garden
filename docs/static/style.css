@@ -199,6 +199,14 @@ summary { cursor: pointer; color: var(--honey); font-weight: 700; min-height: 44
 .rm h3 { margin: 10px 0 4px; }
 .rm p { margin: 0; color: var(--muted); }
 
+/* thanks */
+.way { display: flex; flex-direction: column; gap: 6px; }
+.way .btn { align-self: flex-start; margin-top: auto; }
+.way .qr { border-radius: 12px; background: #fff; padding: 8px; }
+.iban code { font-size: 1.05rem; color: var(--honey); word-break: break-all; }
+.supporters { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.supporters li { padding: 6px 14px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); }
+
 /* codes, press */
 .empty { max-width: 720px; }
 .codes { list-style: none; padding: 0; } .codes code { font-size: 1.15rem; font-weight: 800; color: var(--honey); }

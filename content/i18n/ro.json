@@ -6,7 +6,7 @@
   "nav_label": "Meniu principal",
   "lang_label": "Limba",
   "nav": {"index": "Acasă", "news": "Noutăți", "store": "Prăvălie", "roadmap": "Planuri", "codes": "Coduri", "press": "Presă"},
-  "titles": {"index": "Acasă", "news": "Noutăți", "store": "Prăvălie", "roadmap": "Planuri", "codes": "Coduri", "press": "Kit de presă", "privacy": "Confidențialitate"},
+  "titles": {"index": "Acasă", "news": "Noutăți", "store": "Prăvălie", "roadmap": "Planuri", "codes": "Coduri", "press": "Kit de presă", "privacy": "Confidențialitate", "thanks": "Mulțumim"},
   "descriptions": {
     "index": "Un tower defense liniștit pe Roblox, cu un mister dedesubt: plantează apărători, ține Răzmerița până în zori și găsește secretele lăsate de bătrânul Fennick.",
     "news": "Noutăți și jurnal de dezvoltare pentru Defend a Garden, un tower defense cu grădină și poveste pe Roblox.",
@@ -14,7 +14,8 @@
     "roadmap": "Ce există acum în Defend a Garden și ce urmează.",
     "codes": "Coduri active pentru Defend a Garden, verificate de dezvoltator, și cum le folosești.",
     "press": "Kit de presă Defend a Garden: fișă, descriere, capturi de ecran și iconiță.",
-    "privacy": "Acest site nu colectează nimic: fără cookie-uri, fără statistici, fără conturi."
+    "privacy": "Acest site nu colectează nimic: fără cookie-uri, fără statistici, fără conturi.",
+    "thanks": "Oamenii care ajută grădina să crească și cum un adult poate susține jocul."
   },
   "hero_eyebrow": "Un tower defense cu grădină pe Roblox",
   "hero_title": "Grădina crește prea repede. În fiecare noapte, ceva vine după Inima ei.",
@@ -135,6 +136,18 @@
     "Linkurile spre Roblox, Discord și Bluesky duc la acele servicii, care au propriile politici de confidențialitate. Jocul rulează pe Roblox, conform Termenilor de utilizare și Politicii de confidențialitate Roblox."
   ],
   "updated": "Actualizat",
+  "thanks_title": "Mulțumim",
+  "thanks_text": ["Defend a Garden este un joc independent. Fiecare noapte din grădină, fiecare creatură și fiecare capitol al poveștii sunt făcute de mână, seara.", "Dacă ești părinte sau jucător adult și vrei să ajuți grădina să crească, o poți face aici. Nu e niciodată nevoie pentru a juca: tot ce e în joc se poate câștiga în continuare gratuit.", "Fiecare dar merge în nopți noi, creaturi noi și capitole noi. **Mulțumim** — înseamnă mai mult decât orice număr de pe o pagină."],
+  "thanks_people": "Prietenii grădinii",
+  "thanks_none": "Primul nume de aici poate fi al tău. Numele apar doar cu acordul celor care le poartă.",
+  "thanks_ways": "Cum poți ajuta",
+  "thanks_kofi": "Un dar unic cu cardul sau prin PayPal, prin Ko-fi, din orice țară.",
+  "thanks_mia": "Transfer instant din orice aplicație bancară din Moldova: scanează codul.",
+  "thanks_mia_alt": "Cod QR pentru un transfer instant MIA",
+  "thanks_iban": "Transfer bancar pentru daruri mai mari.",
+  "thanks_copy": "Copiază",
+  "thanks_copied": "Copiat",
+  "thanks_fine": "Ai sub 18 ani? Te rugăm să întrebi mai întâi un părinte. Darurile sunt benevole și nu cumpără nimic în joc; cumpărăturile se fac doar pe Roblox.",
   "disclaimer": "Defend a Garden este un joc independent făcut pe Roblox. Acest site nu este afiliat cu Roblox Corporation și nici aprobat de aceasta.",
   "notfound_title": "Cărarea asta a năpădit-o iarba",
   "notfound_text": "Pagina căutată nu e aici. Întoarce-te în grădină."

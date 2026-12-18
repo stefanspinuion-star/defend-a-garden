@@ -5,6 +5,7 @@ import re
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -147,6 +148,30 @@ class PostTest(unittest.TestCase):
 
     def test_old_anchor_kept(self):
         self.assertIn('id="test-fish"', (self.out / "news.html").read_text("utf-8"))
+
+
+class ThanksTest(unittest.TestCase):
+    def test_no_ways_no_page(self):
+        from sitegen import thanks
+        with tempfile.TemporaryDirectory() as tmp, unittest.mock.patch.dict(thanks.DONATE, {}, clear=True):
+            out = Path(tmp) / "docs"
+            build.build(out=out)
+            self.assertFalse((out / "thanks.html").exists())
+            self.assertNotIn("thanks.html", (out / "index.html").read_text("utf-8"))
+
+    def test_filled_ways_only(self):
+        from sitegen import thanks
+        ways = {"kofi": "https://ko-fi.com/example", "iban": "MD24AG000225100013104168"}
+        with tempfile.TemporaryDirectory() as tmp, unittest.mock.patch.dict(thanks.DONATE, ways, clear=True):
+            out = Path(tmp) / "docs"
+            build.build(out=out)
+            for lang in build.LANGS:
+                html = (out / build.page_path(lang, "thanks")).read_text("utf-8")
+                self.assertIn("https://ko-fi.com/example", html)
+                self.assertIn('data-copy="MD24AG000225100013104168"', html)
+                self.assertNotIn('class="qr"', html)
+                self.assertEqual(guards.check_page(html, lang), [])
+            self.assertIn('href="thanks.html"', (out / "index.html").read_text("utf-8"))
 
 
 class GuardTest(unittest.TestCase):

@@ -29,6 +29,7 @@
     {"key": "chapter3", "status": "planned"},
     {"key": "winter_hunts", "status": "planned"}
   ],
+  "donate": {"kofi": "", "miaQr": "", "iban": ""},
   "codes": [],
   "codesChecked": "2026-11-03",
   "privacyUpdated": "2026-11-03",
