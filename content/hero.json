@@ -1,0 +1,22 @@
+[
+  {"img": "night-crowd", "pos": "70% 50%",
+   "en": "Night in the garden: the Keeper with a lantern faces a crowd of critters running for the Heart",
+   "ro": "Noapte în grădină: Păzitorul cu felinarul înfruntă o mulțime de creaturi care fug spre Inimă",
+   "ru": "Ночь в саду: Хранитель с фонарём против толпы зверьков, бегущих к Сердцу"},
+  {"img": "boss", "pos": "60% 45%",
+   "en": "A boss night: a giant of roots and moss stands over the Keeper by the path",
+   "ro": "O noapte cu boss: un uriaș din rădăcini și mușchi se înalță deasupra Păzitorului lângă cărare",
+   "ru": "Ночь босса: великан из корней и мха нависает над Хранителем у тропы"},
+  {"img": "defenders", "pos": "50% 50%",
+   "en": "A row of glowing defenders at sunset, each one standing on its own lit pot",
+   "ro": "Un șir de apărători luminoși la apus, fiecare pe ghiveciul lui aprins",
+   "ru": "Ряд светящихся защитников на закате, каждый на своём горящем горшке"},
+  {"img": "pets-beach", "pos": "52% 50%",
+   "en": "Dusk on the beach: the Keeper with three pets by the sea under a pale moon",
+   "ro": "Amurg pe plajă: Păzitorul cu trei animăluțe lângă mare, sub o lună palidă",
+   "ru": "Сумерки на пляже: Хранитель с тремя питомцами у моря под бледной луной"},
+  {"img": "heart-sapling", "pos": "57% 50%",
+   "en": "Dawn by the old tree: a young sapling with a glowing fruit grows beside the Heart",
+   "ro": "Zori lângă copacul bătrân: un puiet tânăr cu un fruct luminos crește lângă Inimă",
+   "ru": "Рассвет у старого дерева: молодой росток со светящимся плодом растёт рядом с Сердцем"}
+]

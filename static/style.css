@@ -100,7 +100,17 @@ section.wrap { padding-block: clamp(40px, 7vw, 88px) 0; }
 /* hero: the picture fills the screen, a night gradient keeps the words readable */
 .hero { position: relative; min-height: min(92vh, 900px); display: flex; align-items: flex-end; overflow: hidden;
   background: var(--night); }
-.hero-art, .hero-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+.slides, .slide, .slide img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.slide img { object-fit: cover; transform: scale(1.0); transition: transform 9.5s linear; }
+.slide { opacity: 0; transition: opacity 1.5s ease; }
+.slide.on { opacity: 1; }
+.slide.on img { transform: scale(1.05); }
+.hero.paused .slide img { transition: none; }
+.hero-pause { position: absolute; z-index: 3; right: 16px; bottom: 16px; width: 44px; height: 44px; border-radius: 50%;
+  border: 2px solid rgb(255 243 220 / .6); background: rgb(27 26 20 / .55); cursor: pointer; display: grid; place-items: center; }
+.hero-pause span::before { content: "❚❚"; color: var(--cream); font-size: 13px; letter-spacing: -1px; }
+.hero.paused .hero-pause span::before { content: "▶"; font-size: 15px; margin-left: 3px; }
+.hero-pause:hover { background: rgb(27 26 20 / .8); }
 .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(90deg, rgb(27 26 20 / .82) 0%, rgb(27 26 20 / .45) 40%, rgb(27 26 20 / 0) 68%),
               linear-gradient(0deg, var(--night) 0%, rgb(27 26 20 / .55) 22%, rgb(27 26 20 / 0) 50%); }
@@ -113,7 +123,6 @@ section.wrap { padding-block: clamp(40px, 7vw, 88px) 0; }
 @media (max-width: 720px) {
   .hero { min-height: 92vh; }
   .hero::after { background: linear-gradient(0deg, var(--night) 0%, rgb(27 26 20 / .78) 45%, rgb(27 26 20 / .12) 100%); }
-  .hero-art img { object-position: 50% 30%; }
 }
 
 /* content: panels of night glass */
@@ -185,5 +194,6 @@ summary { cursor: pointer; color: var(--honey); font-weight: 700; min-height: 44
 
 @media (prefers-reduced-motion: reduce) {
   body::before { animation: none; }
+  .slide img, .slide.on img { transition: none; transform: none; }
   .btn { transition: none; }
 }

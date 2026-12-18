@@ -43,6 +43,29 @@ class BuildTest(unittest.TestCase):
         for rel, html in self.pages.items():
             self.assertEqual(guards.check_page(html, rel), [])
 
+    def test_srcset_files_exist(self):
+        for rel, html in self.pages.items():
+            if rel == "404.html":
+                continue
+            for srcset in re.findall(r'srcset="([^"]+)"', html):
+                for part in srcset.split(","):
+                    url = part.strip().split(" ")[0]
+                    self.assertTrue(((self.out / rel).parent / url).resolve().exists(), f"{rel}: {url}")
+
+    def test_hero(self):
+        for lang in build.LANGS:
+            html = self.pages[build.page_path(lang, "index")]
+            hero = html[html.index('<section class="hero"'):html.index("</section>")]
+            first, _, rest = hero.partition("<template")
+            self.assertEqual(first.count("<picture"), 1)
+            self.assertIn('fetchpriority="high"', first)
+            self.assertEqual(rest.count("<picture"), 4)  # the other four wait for hero.js
+            self.assertRegex(hero, r'<button class="hero-pause"[^>]*aria-pressed="false"')
+        first_img = re.search(r'srcset="([^"]+-768\.avif) 768w', self.pages["index.html"]).group(1)
+        self.assertLessEqual((self.out / first_img).stat().st_size, 150 * 1024)
+        phone = re.search(r'srcset="([^"]+-m\.avif)"', self.pages["index.html"]).group(1)
+        self.assertLessEqual((self.out / phone).stat().st_size, 150 * 1024)
+
     def test_content_has_no_card_number(self):
         for f in (ROOT / "content").rglob("*.json"):
             self.assertEqual(guards.check_text(f.read_text("utf-8"), f.name), [])

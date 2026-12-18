@@ -12,6 +12,7 @@ from pathlib import Path
 
 from sitegen.common import (CONTENT, LANGS, NAV, NEWS, OUT, PAGES, ROOT, SITE, T, e, fmt_date, href, page_path,
                             paras, play_button, prefix, rich)
+from sitegen.hero import hero_slides
 from sitegen.look import shell
 
 
@@ -29,10 +30,7 @@ def body_index(lang: str) -> str:
     latest = "".join(news_card(n, lang, short=True) for n in NEWS[:3])
     return f"""
 <section class="hero">
-  <picture class="hero-art">
-    <source media="(max-width: 720px)" srcset="{p}static/img/hero-mobile.webp">
-    <img src="{p}static/img/hero.webp" alt="{e(t["hero_alt"])}" width="1652" height="684" fetchpriority="high">
-  </picture>
+  {hero_slides(lang, p, t["hero_pause"])}
   <div class="hero-inner wrap">
     <p class="eyebrow">{e(t["hero_eyebrow"])}</p>
     <h1>{e(t["hero_title"])}</h1>
