@@ -71,5 +71,5 @@ def teaser(lang: str) -> str:
         s = SECRETS[0][lang]
         parts.append(f'<div class="card secret"><h2>{e(t["titles"]["secrets"])}</h2><p class="hint">{e(s["hint"])}</p>'
                      f'<details><summary>{e(t["secret_reveal"])}</summary><p>{e(s["answer"])}</p></details>'
-                     f'<a href="{href(lang, "secrets", lang)}">{e(t["secrets_all"])} →</a></div>')
+                     f'<a class="more" href="{href(lang, "secrets", lang)}">{e(t["secrets_all"])} →</a></div>')
     return f'<section class="wrap lore-teaser" id="lore"><div class="grid2">{"".join(parts)}</div></section>'

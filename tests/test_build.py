@@ -27,6 +27,12 @@ class BuildTest(unittest.TestCase):
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
+    def test_no_empty_files(self):
+        """18.12.2026: a 0-byte near-golden-1280.webp went live and the scene lost its near layer."""
+        empty = [str(f.relative_to(self.out)) for f in self.out.rglob("*") if f.is_file() and f.stat().st_size == 0
+                 and f.name != ".nojekyll"]
+        self.assertEqual(empty, [])
+
     def test_every_page_in_every_language(self):
         for lang in build.LANGS:
             for page in build.PAGES:

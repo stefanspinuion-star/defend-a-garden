@@ -53,7 +53,7 @@ def card(n: dict, lang: str, from_page: str = "") -> str:
     pic = (f'<img src="{p}{img}" alt="" loading="lazy" width="1216" height="684">' if img else "")
     return (f'<article class="card news" id="{e(n["id"])}">{pic}<p class="meta"><time datetime="{n["date"]}">{fmt_date(n["date"], lang)}</time>'
             f' · {e(tag)}</p><h3><a href="{url}">{e(n[lang]["title"])}</a></h3><p>{rich(lead(n, lang))}</p>'
-            f'<a href="{url}">{e(t["read_more"])} →</a></article>')
+            f'<a class="more" href="{url}">{e(t["read_more"])} →</a></article>')
 
 
 def body_v2(loc: dict, t: dict) -> str:

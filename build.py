@@ -185,6 +185,9 @@ def check_sources() -> list[str]:
     problems += guards.check_url(thanks.DONATE.get("kofi", ""), "site.json donate.kofi")
     for n in NEWS:
         problems += guards.check_url(n.get("discord", ""), f"news {n['id']} discord")
+    # 18.12.2026: near-golden-1280.webp reached Pages as 0 bytes and the scene lost its near layer on iPad
+    problems += [f"empty file in static/: {f.relative_to(ROOT)}" for f in sorted((ROOT / "static").rglob("*"))
+                 if f.is_file() and f.stat().st_size == 0]
     return problems
 
 
