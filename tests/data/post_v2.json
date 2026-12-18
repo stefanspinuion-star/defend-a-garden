@@ -1,0 +1,90 @@
+{
+ "v": 2,
+ "id": "test-fish",
+ "date": "2026-12-19",
+ "tag": "update",
+ "media": {
+  "img": "pier"
+ },
+ "en": {
+  "title": "en: Fishing is fixed. The fish are not",
+  "fennick": [
+   "en line one",
+   "line two"
+  ],
+  "main": [
+   {
+    "head": "Pier",
+    "before": "rod **broke**",
+    "after": "rod holds",
+    "text": "Cast from the pier."
+   }
+  ],
+  "more": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "fixes": [
+   "x",
+   "y"
+  ],
+  "riddle": "What sleeps under the well?",
+  "question": "Which bait?"
+ },
+ "ro": {
+  "title": "ro: Fishing is fixed. The fish are not",
+  "fennick": [
+   "ro line one",
+   "line two"
+  ],
+  "main": [
+   {
+    "head": "Pier",
+    "before": "rod **broke**",
+    "after": "rod holds",
+    "text": "Cast from the pier."
+   }
+  ],
+  "more": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "fixes": [
+   "x",
+   "y"
+  ],
+  "riddle": "What sleeps under the well?",
+  "question": "Which bait?"
+ },
+ "ru": {
+  "title": "ru: Fishing is fixed. The fish are not",
+  "fennick": [
+   "ru line one",
+   "line two"
+  ],
+  "main": [
+   {
+    "head": "Pier",
+    "before": "rod **broke**",
+    "after": "rod holds",
+    "text": "Cast from the pier."
+   }
+  ],
+  "more": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "fixes": [
+   "x",
+   "y"
+  ],
+  "riddle": "What sleeps under the well?",
+  "question": "Which bait?"
+ }
+}

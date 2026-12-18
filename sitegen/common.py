@@ -50,8 +50,9 @@ def paras(lines: list[str]) -> str:
     return "".join(f"<p>{rich(p)}</p>" for p in lines)
 
 
-def prefix(lang: str) -> str:
-    return "" if lang == LANGS[0] else "../"
+def prefix(lang: str, page: str = "") -> str:
+    """Path back to the site root from a page; `page` may sit in a folder ("news/<id>")."""
+    return "../" * ((lang != LANGS[0]) + page.count("/"))
 
 
 def page_path(lang: str, page: str) -> str:
@@ -59,9 +60,9 @@ def page_path(lang: str, page: str) -> str:
     return f"{folder}{page}.html"
 
 
-def href(lang: str, page: str, from_lang: str) -> str:
-    """Relative link from a page of `from_lang` to `page` in `lang`."""
-    return prefix(from_lang) + page_path(lang, page)
+def href(lang: str, page: str, from_lang: str, from_page: str = "") -> str:
+    """Relative link from page `from_page` of `from_lang` to `page` in `lang`."""
+    return prefix(from_lang, from_page) + page_path(lang, page)
 
 
 def fmt_date(iso: str, lang: str) -> str:

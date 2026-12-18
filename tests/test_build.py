@@ -107,6 +107,48 @@ class LookTest(unittest.TestCase):
             self.assertTrue((ROOT / "static" / f).exists(), f)
 
 
+class PostTest(unittest.TestCase):
+    """A template-v2 post next to the real ones: its own page in every language, Discord and Play, a valid feed."""
+
+    @classmethod
+    def setUpClass(cls):
+        import json
+        import xml.etree.ElementTree as ET
+        cls.ET = ET
+        post = json.loads((ROOT / "tests" / "data" / "post_v2.json").read_text("utf-8"))
+        cls.saved = build.NEWS
+        build.NEWS = [post] + list(build.NEWS)
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.out = Path(cls.tmp.name) / "docs"
+        build.build(out=cls.out)
+
+    @classmethod
+    def tearDownClass(cls):
+        build.NEWS = cls.saved
+        cls.tmp.cleanup()
+
+    def test_post_page(self):
+        for lang in build.LANGS:
+            html = (self.out / build.page_path(lang, "news/test-fish")).read_text("utf-8")
+            self.assertIn('<meta property="og:type" content="article">', html)
+            self.assertIn("static/img/pier.webp", html)
+            self.assertRegex(html, r'<details class="fixes"><summary>[^<]+\(2\)</summary>')
+            self.assertIn(build.SITE["discord"], html)
+            self.assertIn("btn-play", html)
+            self.assertIn('<div class="was-now">', html)
+            self.assertIn(f"{lang}: Fishing is fixed", html)
+
+    def test_feed(self):
+        for lang in build.LANGS:
+            root = self.ET.parse(self.out / build.page_path(lang, "feed").replace(".html", ".xml")).getroot()
+            items = root.findall("./channel/item")
+            self.assertLessEqual(len(items), 10)
+            self.assertIn("test-fish", items[0].find("link").text)
+
+    def test_old_anchor_kept(self):
+        self.assertIn('id="test-fish"', (self.out / "news.html").read_text("utf-8"))
+
+
 class GuardTest(unittest.TestCase):
     def test_card_number_caught(self):
         self.assertTrue(guards.card_numbers("pay to 4111 1111 1111 1111 please"))

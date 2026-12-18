@@ -12,6 +12,7 @@ from pathlib import Path
 
 from sitegen.common import (CONTENT, LANGS, NAV, NEWS, OUT, PAGES, ROOT, SITE, T, e, fmt_date, href, page_path,
                             paras, play_button, prefix, rich)
+from sitegen import posts
 from sitegen.hero import hero_slides
 from sitegen.look import shell
 
@@ -27,7 +28,7 @@ def body_index(lang: str) -> str:
         f'<figure><img src="{p}static/img/{g["img"]}.webp" alt="{e(g["alt"])}" loading="lazy" '
         f'width="1216" height="684"><figcaption>{e(g["alt"])}</figcaption></figure>'
         for g in t["gallery"])
-    latest = "".join(news_card(n, lang, short=True) for n in NEWS[:3])
+    latest = "".join(posts.card(n, lang) for n in NEWS[:3])
     return f"""
 <section class="hero">
   {hero_slides(lang, p, t["hero_pause"])}
@@ -65,29 +66,6 @@ def body_index(lang: str) -> str:
     <a class="btn btn-ghost" href="{e(SITE["discord"])}" rel="noopener">Discord</a>
     <a class="btn btn-ghost" href="{e(SITE["bluesky"])}" rel="noopener">Bluesky</a></div>
 </section>"""
-
-
-def news_card(n: dict, lang: str, short: bool = False) -> str:
-    loc = n[lang]
-    body = loc["body"][:1] if short else loc["body"]
-    img = ""
-    if n.get("img") and not short:
-        img = (f'<img src="{prefix(lang)}static/img/{n["img"]}.webp" alt="" loading="lazy" '
-               f'width="1216" height="684">')
-    tag = T[lang]["tags"].get(n["tag"], n["tag"])
-    return (f'<article class="card news" id="{e(n["id"])}"><p class="meta"><time datetime="{n["date"]}">'
-            f'{fmt_date(n["date"], lang)}</time> · {e(tag)}</p><h3>{e(loc["title"])}</h3>'
-            f'{img}{paras(body)}'
-            + (f'<a href="{href(lang, "news", lang)}#{e(n["id"])}">{e(T[lang]["read_more"])} →</a>' if short else "")
-            + "</article>")
-
-
-def body_news(lang: str) -> str:
-    t = T[lang]
-    items = "".join(news_card(n, lang) for n in NEWS)
-    return f"""
-<section class="wrap page-head"><h1>{e(t["news_title"])}</h1><p class="lede">{e(t["news_lede"])}</p></section>
-<section class="wrap news-list">{items}</section>"""
 
 
 def body_store(lang: str) -> str:
@@ -168,7 +146,7 @@ def body_privacy(lang: str) -> str:
 <section class="wrap prose">{paras(t["privacy"])}<p class="fine">{e(t["updated"])}: {fmt_date(SITE["privacyUpdated"], lang)}</p></section>"""
 
 
-BODIES = {"index": body_index, "news": body_news, "store": body_store, "roadmap": body_roadmap,
+BODIES = {"index": body_index, "news": lambda lang: posts.body_news(lang, NEWS), "store": body_store, "roadmap": body_roadmap,
           "codes": body_codes, "press": body_press, "privacy": body_privacy}
 
 def build(out: Path = OUT) -> list[str]:
@@ -183,6 +161,13 @@ def build(out: Path = OUT) -> list[str]:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(shell(lang, page, BODIES[page](lang)), encoding="utf-8")
             urls.append(f'{SITE["siteUrl"]}/{page_path(lang, page)}'.replace("/index.html", "/"))
+        for n in NEWS:
+            page = posts.post_page(n)
+            path = out / page_path(lang, page)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(shell(lang, page, posts.body_post(n, lang), posts.post_meta(n, lang)), encoding="utf-8")
+            urls.append(f'{SITE["siteUrl"]}/{page_path(lang, page)}')
+        (out / page_path(lang, "feed").replace(".html", ".xml")).write_text(posts.feed(lang, NEWS), encoding="utf-8")
     t = T[LANGS[0]]
     not_found = shell(LANGS[0], "index", f"""
 <section class="wrap page-head"><h1>{e(t["notfound_title"])}</h1><p class="lede">{e(t["notfound_text"])}</p>
