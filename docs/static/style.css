@@ -119,6 +119,10 @@ section.wrap { padding-block: clamp(40px, 7vw, 88px) 0; }
 .hero h1 { text-shadow: 0 2px 22px rgb(0 0 0 / .5); }
 .hero .lede { font-size: 1.2rem; color: var(--cream); }
 .hero .fine { color: var(--muted); }
+.plaque { display: inline-flex; align-items: center; gap: 8px; margin: 6px 0 0; padding: 6px 14px; border-radius: 999px;
+  background: rgb(27 26 20 / .6); border: 1px solid var(--line); font-size: .9rem; font-weight: 700; color: var(--cream); }
+.plaque[hidden] { display: none; }
+.plaque::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--leaf); box-shadow: 0 0 8px var(--leaf); }
 .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; font-weight: 800; color: var(--honey); margin-bottom: .7em; }
 @media (max-width: 720px) {
   .hero { min-height: 92vh; }

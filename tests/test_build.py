@@ -35,7 +35,7 @@ class BuildTest(unittest.TestCase):
         for rel, html in self.pages.items():
             if rel == "404.html":  # absolute links under the Pages base path
                 continue
-            for link in re.findall(r'(?:href|src)="(?!https?:|#|mailto:)([^"#?]+)', html):
+            for link in re.findall(r'(?<![\w-])(?:href|src)="(?!https?:|#|mailto:)([^"#?]+)', html):
                 target = (self.out / rel).parent / link
                 self.assertTrue(target.resolve().exists(), f"{rel}: {link}")
 

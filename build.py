@@ -39,6 +39,8 @@ def body_index(lang: str) -> str:
     <div class="actions">{play_button(lang)}
       <a class="btn btn-ghost" href="{href(lang, 'news', lang)}">{e(t["hero_secondary"])}</a></div>
     <p class="fine">{e(t["hero_fine"])}</p>
+    <p class="plaque" hidden data-src="{p}stats.json" data-playing="{e(t["plaque_playing"])}" data-visits="{e(t["plaque_visits"])}"><span></span></p>
+    <script src="{p}static/js/stats.js" defer></script>
   </div>
 </section>
 <section class="wrap story">
