@@ -78,8 +78,8 @@ section.wrap { padding-block: clamp(40px, 7vw, 88px) 0; }
 @media (max-width: 760px) {
   .top { position: static; }
   .top-inner { gap: 4px 12px; padding-block: 6px; }
-  .nav { order: 3; flex-basis: 100%; overflow-x: auto; flex-wrap: nowrap; margin-inline: -8px; scrollbar-width: none; }
-  .nav a { white-space: nowrap; }
+  .nav { order: 3; flex-basis: 100%; margin-inline: -8px; }
+  .nav a { white-space: nowrap; padding-inline: 10px; }
   .langs { margin-left: auto; }
 }
 
@@ -137,7 +137,7 @@ section.wrap { padding-block: clamp(40px, 7vw, 88px) 0; }
 .card { background: var(--panel); backdrop-filter: blur(6px); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 24px; box-shadow: var(--shadow); }
 .grid3 { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-.grid2 { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.grid2 { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
 .feature h3 { color: var(--honey); }
 .gallery { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .gallery figure { margin: 0; }
@@ -243,7 +243,7 @@ details.chapter[open] summary h2::after { content: " ▴"; }
 .foot a { color: var(--honey); }
 .foot .btn-play, .foot .btn-play:hover { color: var(--night); }
 .foot .fine { margin: 0; }
-.foot p { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.foot p { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
 
 @media (prefers-reduced-motion: reduce) {
   body::before { animation: none; }

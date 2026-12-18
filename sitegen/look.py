@@ -26,7 +26,7 @@ def shell(lang: str, page: str, body: str, meta: dict | None = None) -> str:
     langs = "".join(
         f'<a href="{href(l, page, lang, page)}" hreflang="{l}" lang="{l}"{" aria-current=\"true\"" if l == lang else ""}>{l.upper()}</a>'
         for l in LANGS)
-    thanks_link = (f' · <a href="{href(lang, "thanks", lang, page)}">{e(t["titles"]["thanks"])}</a>'
+    thanks_link = (f' <a href="{href(lang, "thanks", lang, page)}">{e(t["titles"]["thanks"])}</a>'
                    if thanks.enabled() else "")
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -58,9 +58,9 @@ def shell(lang: str, page: str, body: str, meta: dict | None = None) -> str:
 </div></header>
 <main id="main">{body}</main>
 <footer class="foot"><div class="wrap">
-  <p>{play_button(lang, " btn-small")} <a href="{e(SITE["community"])}" rel="noopener">{e(t["community"])}</a> ·
-  <a href="{e(SITE["discord"])}" rel="noopener">Discord</a> ·
-  <a href="{e(SITE["bluesky"])}" rel="noopener">Bluesky</a> · <a href="{href(lang, 'press', lang, page)}">{e(t["nav"]["press"])}</a> ·
+  <p>{play_button(lang, " btn-small")} <a href="{e(SITE["community"])}" rel="noopener">{e(t["community"])}</a>
+  <a href="{e(SITE["discord"])}" rel="noopener">Discord</a>
+  <a href="{e(SITE["bluesky"])}" rel="noopener">Bluesky</a> <a href="{href(lang, 'press', lang, page)}">{e(t["nav"]["press"])}</a>
   <a href="{href(lang, 'privacy', lang, page)}">{e(t["titles"]["privacy"])}</a>{thanks_link}</p>
   <p class="fine">{e(t["disclaimer"])}</p>
 </div></footer>
