@@ -6,80 +6,13 @@ Each language is a folder (English at the root), pages link relatively so the si
 """
 from __future__ import annotations
 
-import html
-import json
 import re
 import shutil
-import sys
-from datetime import date
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
-CONTENT = ROOT / "content"
-OUT = ROOT / "docs"
-LANGS = ["en", "ro", "ru"]  # first one is served at the root
-PAGES = ["index", "news", "store", "roadmap", "codes", "press", "privacy"]
-NAV = ["index", "news", "store", "roadmap", "codes", "press"]
-
-
-def load(name: str):
-    return json.loads((CONTENT / name).read_text(encoding="utf-8"))
-
-
-SITE = load("site.json")
-NEWS = load("news.json")
-T = {lang: load(f"i18n/{lang}.json") for lang in LANGS}
-
-for lang in LANGS[1:]:
-    missing = set(T["en"]) - set(T[lang])
-    if missing:
-        sys.exit(f"i18n/{lang}.json is missing keys: {sorted(missing)}")
-
-
-def e(text: str) -> str:
-    return html.escape(text, quote=True)
-
-
-def rich(text: str) -> str:
-    """Escape, then allow **bold** — the only markup content files may use."""
-    out, bold = [], False
-    for i, part in enumerate(e(text).split("**")):
-        if i:
-            bold = not bold
-            out.append("<strong>" if bold else "</strong>")
-        out.append(part)
-    if bold:
-        out.append("</strong>")
-    return "".join(out)
-
-
-def paras(lines: list[str]) -> str:
-    return "".join(f"<p>{rich(p)}</p>" for p in lines)
-
-
-def prefix(lang: str) -> str:
-    return "" if lang == LANGS[0] else "../"
-
-
-def page_path(lang: str, page: str) -> str:
-    folder = "" if lang == LANGS[0] else f"{lang}/"
-    return f"{folder}{page}.html"
-
-
-def href(lang: str, page: str, from_lang: str) -> str:
-    """Relative link from a page of `from_lang` to `page` in `lang`."""
-    return prefix(from_lang) + page_path(lang, page)
-
-
-def fmt_date(iso: str, lang: str) -> str:
-    d = date.fromisoformat(iso)
-    return f"{d.day} {T[lang]['months'][d.month - 1]} {d.year}"
-
-
-def play_button(lang: str, extra: str = "") -> str:
-    t = T[lang]
-    return (f'<a class="btn btn-play{extra}" href="{e(SITE["playUrl"])}" rel="noopener">'
-            f'{e(t["play"])}</a>')
+from sitegen.common import (CONTENT, LANGS, NAV, NEWS, OUT, PAGES, ROOT, SITE, T, e, fmt_date, href, page_path,
+                            paras, play_button, prefix, rich)
+from sitegen.look import shell
 
 
 # ---------------------------------------------------------------- page bodies
@@ -240,73 +173,15 @@ def body_privacy(lang: str) -> str:
 BODIES = {"index": body_index, "news": body_news, "store": body_store, "roadmap": body_roadmap,
           "codes": body_codes, "press": body_press, "privacy": body_privacy}
 
-
-# ---------------------------------------------------------------- shell
-
-def shell(lang: str, page: str, body: str) -> str:
-    t, p = T[lang], prefix(lang)
-    title = t["titles"][page]
-    full_title = t["site_name"] if page == "index" else f'{title} · {t["site_name"]}'
-    desc = t["descriptions"][page]
-    canonical = f'{SITE["siteUrl"]}/{page_path(lang, page)}'.replace("/index.html", "/")
-    alternates = "".join(
-        f'<link rel="alternate" hreflang="{l}" href="{SITE["siteUrl"]}/{page_path(l, page)}">'.replace("/index.html", "/")
-        for l in LANGS)
-    nav = "".join(
-        f'<a href="{href(lang, n, lang)}"{" aria-current=\"page\"" if n == page else ""}>{e(t["nav"][n])}</a>'
-        for n in NAV)
-    langs = "".join(
-        f'<a href="{href(l, page, lang)}" hreflang="{l}" lang="{l}"{" aria-current=\"true\"" if l == lang else ""}>{l.upper()}</a>'
-        for l in LANGS)
-    return f"""<!doctype html>
-<html lang="{lang}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(full_title)}</title>
-<meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{canonical}">
-{alternates}
-<link rel="alternate" hreflang="x-default" href="{SITE["siteUrl"]}/{page_path(LANGS[0], page)}">
-<meta property="og:type" content="website">
-<meta property="og:title" content="{e(full_title)}">
-<meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="{SITE["siteUrl"]}/static/img/og.jpg">
-<meta property="og:url" content="{canonical}">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0e1a16">
-<link rel="icon" href="{p}static/img/favicon.png">
-<link rel="stylesheet" href="{p}static/style.css">
-</head>
-<body class="page-{page}">
-<a class="skip" href="#main">{e(t["skip"])}</a>
-<header class="top"><div class="wrap top-inner">
-  <a class="brand" href="{href(lang, 'index', lang)}"><img src="{p}static/img/icon.webp" alt="" width="36" height="36">{e(t["site_name"])}</a>
-  <nav class="nav" aria-label="{e(t["nav_label"])}">{nav}</nav>
-  <div class="langs" aria-label="{e(t["lang_label"])}">{langs}</div>
-</div></header>
-<main id="main">{body}</main>
-<footer class="foot"><div class="wrap">
-  <p>{play_button(lang, " btn-small")} <a href="{e(SITE["community"])}" rel="noopener">{e(t["community"])}</a> ·
-  <a href="{e(SITE["discord"])}" rel="noopener">Discord</a> ·
-  <a href="{e(SITE["bluesky"])}" rel="noopener">Bluesky</a> · <a href="{href(lang, 'press', lang)}">{e(t["nav"]["press"])}</a> ·
-  <a href="{href(lang, 'privacy', lang)}">{e(t["titles"]["privacy"])}</a></p>
-  <p class="fine">{e(t["disclaimer"])}</p>
-</div></footer>
-</body>
-</html>
-"""
-
-
-def build() -> None:
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    shutil.copytree(ROOT / "static", OUT / "static")
-    (OUT / ".nojekyll").write_text("", encoding="utf-8")
+def build(out: Path = OUT) -> list[str]:
+    if out.exists():
+        shutil.rmtree(out)
+    shutil.copytree(ROOT / "static", out / "static")
+    (out / ".nojekyll").write_text("", encoding="utf-8")
     urls = []
     for lang in LANGS:
         for page in PAGES:
-            path = OUT / page_path(lang, page)
+            path = out / page_path(lang, page)
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(shell(lang, page, BODIES[page](lang)), encoding="utf-8")
             urls.append(f'{SITE["siteUrl"]}/{page_path(lang, page)}'.replace("/index.html", "/"))
@@ -316,13 +191,14 @@ def build() -> None:
 <p><a class="btn" href="index.html">{e(t["nav"]["index"])}</a></p></section>""")
     # GitHub Pages serves 404.html at whatever path was missing, so relative links must become absolute.
     not_found = re.sub(r'(href|src)="(?!https?:|#|mailto:)', rf'\1="{SITE["basePath"]}', not_found)
-    (OUT / "404.html").write_text(not_found, encoding="utf-8")
-    (OUT / "sitemap.xml").write_text(
+    (out / "404.html").write_text(not_found, encoding="utf-8")
+    (out / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
-    (OUT / "robots.txt").write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE["siteUrl"]}/sitemap.xml\n',
+    (out / "robots.txt").write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE["siteUrl"]}/sitemap.xml\n',
                                     encoding="utf-8")
-    print(f"built {len(urls)} pages into {OUT}")
+    print(f"built {len(urls)} pages into {out}")
+    return urls
 
 
 if __name__ == "__main__":
