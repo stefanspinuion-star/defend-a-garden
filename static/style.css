@@ -110,18 +110,38 @@ section.wrap { padding-block: clamp(40px, 7vw, 88px) 0; }
 /* hero: the picture fills the screen, a night gradient keeps the words readable */
 .hero { position: relative; min-height: min(92vh, 900px); display: flex; align-items: flex-end; overflow: hidden;
   background: var(--night); }
-.slides, .slide, .slide img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.slide img { object-fit: cover; transform: scale(1.0); transition: transform 9.5s linear; }
-.slide { opacity: 0; transition: opacity 1.5s ease; }
-.slide.on { opacity: 1; }
-.slide.on img { transform: scale(1.05); }
-.hero.paused .slide img { transition: none; }
-.hero-pause { position: absolute; z-index: 3; right: 16px; bottom: 16px; width: 44px; height: 44px; border-radius: 50%;
-  border: 2px solid rgb(255 243 220 / .6); background: rgb(27 26 20 / .55); cursor: pointer; display: grid; place-items: center; }
-.hero-pause span::before { content: "❚❚"; color: var(--cream); font-size: 13px; letter-spacing: -1px; }
-.hero.paused .hero-pause span::before { content: "▶"; font-size: 15px; margin-left: 3px; }
-.hero-pause[hidden] { display: none; }
-.hero-pause:hover { background: rgb(27 26 20 / .8); }
+/* the scene (sitegen/scene.py): painted layers in a 16:9 frame that covers the hero like object-fit: cover; every layer is
+   placed by percent of the frame (--x --y --w --h; --mx.. for a portrait window), so one set of numbers fits any screen */
+.scene { position: absolute; inset: 0; overflow: hidden; container-type: size; --lit: 0; }
+.frame { position: absolute; left: 50%; top: 50%; width: max(100cqw, 177.78cqh); aspect-ratio: 1920 / 1080; transform: translate(-50%, -50%); }
+.depth { position: absolute; inset: 0; }
+.dusk { position: absolute; inset: 0; opacity: 0; }
+.layer { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); }
+.layer img { width: 100%; height: 100%; }
+.dusk .layer { position: absolute; }
+@media (max-aspect-ratio: 3/4) {
+  .frame { width: max(100cqw, 56.3cqh); aspect-ratio: 608 / 1080; }
+  .layer { left: var(--mx); top: var(--my); width: var(--mw); height: var(--mh); }
+}
+/* the lamps: `mid` is the same frame with the lanterns burning, laid over `mid_off`; --lit is how many the visitor lit */
+.layer.lit { opacity: var(--lit); transition: opacity .7s ease; }
+/* foliage in front stays brighter than its surroundings when the lamps are out: dim it, back to normal as they light */
+.layer.near { filter: brightness(calc(.85 + .15 * var(--lit))); transition: filter .7s ease; }
+.dusk .layer.near { filter: brightness(calc(.6 + .4 * var(--lit))); }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* scrolling the hero away: the sunset turns to night, and the depths slide at their own speeds (far - the most) */
+    .dusk { animation: scene-dusk linear both; animation-timeline: scroll(root block); animation-range: 0 80vh; }
+    @media (min-width: 721px) {
+      .depth { animation: linear both; animation-timeline: scroll(root block); animation-range: 0 90vh; }
+      .d-sky { animation-name: slide-sky; } .d-far { animation-name: slide-far; } .d-mid { animation-name: slide-mid; }
+    }
+  }
+}
+@keyframes scene-dusk { to { opacity: 1; } }
+@keyframes slide-sky { to { transform: translateY(26vh); } }
+@keyframes slide-far { to { transform: translateY(15vh); } }
+@keyframes slide-mid { to { transform: translateY(5vh); } }
 .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(90deg, rgb(27 26 20 / .82) 0%, rgb(27 26 20 / .45) 40%, rgb(27 26 20 / 0) 68%),
               linear-gradient(0deg, var(--night) 0%, rgb(27 26 20 / .55) 22%, rgb(27 26 20 / 0) 50%); }
@@ -316,7 +336,7 @@ details.chapter[open] summary h2::after { content: " ▴"; }
 
 @media (prefers-reduced-motion: reduce) {
   body::before { animation: none; }
-  .slide img, .slide.on img { transition: none; transform: none; }
+  .layer.lit, .layer.near { transition: none; }
   .btn { transition: none; }
   .night-sky::after, .fireflies i { animation: none; }
   .fireflies i { opacity: .7; }

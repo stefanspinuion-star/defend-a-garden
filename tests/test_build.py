@@ -54,17 +54,18 @@ class BuildTest(unittest.TestCase):
                     self.assertTrue(((self.out / rel).parent / url).resolve().exists(), f"{rel}: {url}")
 
     def test_hero(self):
+        """The hero is the layered scene: golden and night pictures of four depths, every file in the manifest exists."""
         for lang in build.LANGS:
             html = self.pages[build.page_path(lang, "index")]
             hero = html[html.index('<section class="hero"'):html.index("</section>")]
-            first, _, rest = hero.partition("<template")
-            self.assertEqual(first.count("<picture"), 1)
-            self.assertIn('fetchpriority="high"', first)
-            self.assertEqual(rest.count("<picture"), 4)  # the other four wait for hero.js
-            self.assertRegex(hero, r'<button class="hero-pause"[^>]*aria-pressed="false"')
-        first_img = re.search(r'srcset="([^"]+-768\.avif) 768w', self.pages["index.html"]).group(1)
-        self.assertLessEqual((self.out / first_img).stat().st_size, 150 * 1024)
-        phone = re.search(r'srcset="([^"]+-m\.avif)"', self.pages["index.html"]).group(1)
+            self.assertEqual(hero.count('class="layer'), 10)  # sky, far, mid_off, mid, near golden + the same at night
+            self.assertEqual(hero.count('class="layer lit"'), 2)
+            self.assertEqual(hero.count('fetchpriority="high"'), 2)  # the sky and the island frame; the night waits
+            self.assertIn('loading="lazy" fetchpriority="low"', hero)
+            self.assertIn('role="img"', hero)
+        golden_mid = re.search(r'srcset="([^"]+/mid_off-golden-1920\.avif)"', self.pages["index.html"]).group(1)
+        self.assertLessEqual((self.out / golden_mid).stat().st_size, 200 * 1024)
+        phone = re.search(r'srcset="([^"]+/mid_off-golden-m\.avif)"', self.pages["index.html"]).group(1)
         self.assertLessEqual((self.out / phone).stat().st_size, 150 * 1024)
 
     def test_content_has_no_card_number(self):

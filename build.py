@@ -14,7 +14,7 @@ from pathlib import Path
 from sitegen.common import (CONTENT, LANGS, NAV, NEWS, OUT, PAGES, ROOT, SITE, T, e, fmt_date, href, page_path,
                             paras, play_button, prefix, rich)
 from sitegen import almanac, guards, lore, posts, thanks
-from sitegen.hero import hero_slides
+from sitegen.scene import scene
 from sitegen.look import shell
 
 
@@ -28,7 +28,7 @@ def body_index(lang: str) -> str:
     latest = "".join(posts.card(n, lang) for n in NEWS[:3])
     return f"""
 <section class="hero">
-  {hero_slides(lang, p, t["hero_pause"])}
+  {scene(t["hero_alt"], p)}
   {lanterns(t, p)}
   <div class="hero-inner wrap">
     <p class="eyebrow">{e(t["hero_eyebrow"])}</p>
