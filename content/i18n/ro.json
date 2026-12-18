@@ -5,8 +5,8 @@
   "skip": "Sari la conținut",
   "nav_label": "Meniu principal",
   "lang_label": "Limba",
-  "nav": {"index": "Acasă", "news": "Noutăți", "store": "Prăvălie", "roadmap": "Planuri", "codes": "Coduri", "press": "Presă"},
-  "titles": {"index": "Acasă", "news": "Noutăți", "store": "Prăvălie", "roadmap": "Planuri", "codes": "Coduri", "press": "Kit de presă", "privacy": "Confidențialitate", "thanks": "Mulțumim"},
+  "nav": {"index": "Acasă", "news": "Noutăți", "store": "Prăvălie", "roadmap": "Planuri", "codes": "Coduri", "press": "Presă", "story": "Povestea"},
+  "titles": {"index": "Acasă", "news": "Noutăți", "store": "Prăvălie", "roadmap": "Planuri", "codes": "Coduri", "press": "Kit de presă", "privacy": "Confidențialitate", "thanks": "Mulțumim", "story": "Povestea", "secrets": "Secrete"},
   "descriptions": {
     "index": "Un tower defense liniștit pe Roblox, cu un mister dedesubt: plantează apărători, ține Răzmerița până în zori și găsește secretele lăsate de bătrânul Fennick.",
     "news": "Noutăți și jurnal de dezvoltare pentru Defend a Garden, un tower defense cu grădină și poveste pe Roblox.",
@@ -15,7 +15,9 @@
     "codes": "Coduri active pentru Defend a Garden, verificate de dezvoltator, și cum le folosești.",
     "press": "Kit de presă Defend a Garden: fișă, descriere, capturi de ecran și iconiță.",
     "privacy": "Acest site nu colectează nimic: fără cookie-uri, fără statistici, fără conturi.",
-    "thanks": "Oamenii care ajută grădina să crească și cum un adult poate susține jocul."
+    "thanks": "Oamenii care ajută grădina să crească și cum un adult poate susține jocul.",
+    "story": "Povestea grădinii, capitol cu capitol, până unde a ajuns jocul.",
+    "secrets": "Indicii spre secretele grădinii, cu răspunsurile ascunse până le ceri."
   },
   "hero_eyebrow": "Un tower defense cu grădină pe Roblox",
   "hero_title": "Grădina crește prea repede. În fiecare noapte, ceva vine după Inima ei.",
@@ -148,6 +150,11 @@
   "thanks_copy": "Copiază",
   "thanks_copied": "Copiat",
   "thanks_fine": "Ai sub 18 ani? Te rugăm să întrebi mai întâi un părinte. Darurile sunt benevole și nu cumpără nimic în joc; cumpărăturile se fac doar pe Roblox.",
+  "lore_chapter": "Capitolul {n}",
+  "story_lede": "Capitolele următoare sunt strânse: deschide-le când ai jucat până acolo.",
+  "secrets_lede": "Fiecare carte e un indiciu. Răspunsul rămâne ascuns până apeși.",
+  "secret_reveal": "Apasă ca să vezi",
+  "secrets_all": "Toate secretele",
   "disclaimer": "Defend a Garden este un joc independent făcut pe Roblox. Acest site nu este afiliat cu Roblox Corporation și nici aprobat de aceasta.",
   "notfound_title": "Cărarea asta a năpădit-o iarba",
   "notfound_text": "Pagina căutată nu e aici. Întoarce-te în grădină."

@@ -12,7 +12,7 @@ from pathlib import Path
 
 from sitegen.common import (CONTENT, LANGS, NAV, NEWS, OUT, PAGES, ROOT, SITE, T, e, fmt_date, href, page_path,
                             paras, play_button, prefix, rich)
-from sitegen import posts, thanks
+from sitegen import lore, posts, thanks
 from sitegen.hero import hero_slides
 from sitegen.look import shell
 
@@ -60,6 +60,7 @@ def body_index(lang: str) -> str:
     <a href="{href(lang, 'news', lang)}">{e(t["all_news"])} →</a></div>
   <div class="news-list">{latest}</div>
 </section>
+{lore.teaser(lang)}
 <section class="wrap cta">
   <h2>{e(t["cta_title"])}</h2>
   <p>{rich(t["cta_text"])}</p>
@@ -148,7 +149,7 @@ def body_privacy(lang: str) -> str:
 <section class="wrap prose">{paras(t["privacy"])}<p class="fine">{e(t["updated"])}: {fmt_date(SITE["privacyUpdated"], lang)}</p></section>"""
 
 
-BODIES = {"thanks": thanks.body_thanks, "index": body_index, "news": lambda lang: posts.body_news(lang, NEWS), "store": body_store, "roadmap": body_roadmap,
+BODIES = {"story": lore.body_story, "secrets": lore.body_secrets, "thanks": thanks.body_thanks, "index": body_index, "news": lambda lang: posts.body_news(lang, NEWS), "store": body_store, "roadmap": body_roadmap,
           "codes": body_codes, "press": body_press, "privacy": body_privacy}
 
 def build(out: Path = OUT) -> list[str]:
@@ -158,7 +159,7 @@ def build(out: Path = OUT) -> list[str]:
     (out / ".nojekyll").write_text("", encoding="utf-8")
     urls = []
     for lang in LANGS:
-        for page in PAGES + (["thanks"] if thanks.enabled() else []):
+        for page in PAGES + lore.pages() + (["thanks"] if thanks.enabled() else []):
             path = out / page_path(lang, page)
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(shell(lang, page, BODIES[page](lang)), encoding="utf-8")

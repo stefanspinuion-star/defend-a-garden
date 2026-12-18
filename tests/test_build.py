@@ -174,6 +174,45 @@ class ThanksTest(unittest.TestCase):
             self.assertIn('href="thanks.html"', (out / "index.html").read_text("utf-8"))
 
 
+class LoreTest(unittest.TestCase):
+    """Chapters beyond chapterLive never print; secret answers sit inside <details>; empty lore makes no pages."""
+
+    def build_with(self, story, secrets):
+        from sitegen import lore
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        out = Path(tmp.name) / "docs"
+        live = lore.LIVE
+        with unittest.mock.patch.object(lore, "STORY", [c for c in story if c["ch"] <= live]), \
+             unittest.mock.patch.object(lore, "SECRETS", [x for x in secrets if x["ch"] <= live]):
+            build.build(out=out)
+        return out, live
+
+    def test_spoiler_safe(self):
+        loc = lambda word: {l: {"title": f"{word} title", "text": [f"{word} opens", "more"], "hint": f"{word} hint",
+                                "answer": f"{word} answer"} for l in build.LANGS}
+        from sitegen import lore
+        story = [{"ch": n, **loc(f"chapter{n}")} for n in range(1, lore.LIVE + 2)]
+        secrets = [{"id": f"s{n}", "ch": n, **loc(f"secret{n}")} for n in range(1, lore.LIVE + 2)]
+        out, live = self.build_with(story, secrets)
+        for lang in build.LANGS:
+            st = (out / build.page_path(lang, "story")).read_text("utf-8")
+            se = (out / build.page_path(lang, "secrets")).read_text("utf-8")
+            self.assertNotIn(f"chapter{live + 1}", st)
+            self.assertNotIn(f"secret{live + 1}", se)
+            self.assertIn("<details class=\"chapter card\">", st)  # chapter 2 folded
+            for n in range(1, live + 1):
+                self.assertRegex(se, rf"<details><summary>[^<]+</summary><p>secret{n} answer</p></details>")
+            home = (out / build.page_path(lang, "index")).read_text("utf-8")
+            self.assertIn("chapter1 opens", home)
+            self.assertIn(build.page_path(lang, "story").split("/")[-1], home)
+
+    def test_empty_lore_no_pages(self):
+        out, _ = self.build_with([], [])
+        self.assertFalse((out / "story.html").exists())
+        self.assertNotIn('id="lore"', (out / "index.html").read_text("utf-8"))
+
+
 class GuardTest(unittest.TestCase):
     def test_card_number_caught(self):
         self.assertTrue(guards.card_numbers("pay to 4111 1111 1111 1111 please"))

@@ -199,6 +199,19 @@ summary { cursor: pointer; color: var(--honey); font-weight: 700; min-height: 44
 .rm h3 { margin: 10px 0 4px; }
 .rm p { margin: 0; color: var(--muted); }
 
+/* story, secrets */
+.lore { display: grid; gap: 18px; max-width: 860px; }
+.chapter h2 { margin: 0; font-size: 1.6rem; }
+.chapter .eyebrow { display: block; margin-bottom: .3em; }
+.chapter img { border-radius: 12px; margin: 16px 0; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+details.chapter { border-top: 1px solid var(--line); padding-top: 24px; }
+details.chapter summary { list-style: none; }
+details.chapter summary::-webkit-details-marker { display: none; }
+details.chapter summary h2::after { content: " ▾"; color: var(--amber); font-size: .8em; }
+details.chapter[open] summary h2::after { content: " ▴"; }
+.secret .hint { font-family: var(--serif); font-size: 1.2rem; color: var(--cream); }
+.story-open { font-family: var(--serif); font-size: 1.25rem; font-style: italic; color: var(--cream); max-width: 52ch; }
+
 /* thanks */
 .way { display: flex; flex-direction: column; gap: 6px; }
 .way .btn { align-self: flex-start; margin-top: auto; }

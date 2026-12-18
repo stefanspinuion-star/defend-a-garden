@@ -5,8 +5,8 @@
   "skip": "Skip to content",
   "nav_label": "Main",
   "lang_label": "Language",
-  "nav": {"index": "Home", "news": "News", "store": "Store", "roadmap": "Roadmap", "codes": "Codes", "press": "Press kit"},
-  "titles": {"index": "Home", "news": "News", "store": "Store", "roadmap": "Roadmap", "codes": "Codes", "press": "Press kit", "privacy": "Privacy", "thanks": "Thank you"},
+  "nav": {"index": "Home", "news": "News", "store": "Store", "roadmap": "Roadmap", "codes": "Codes", "press": "Press kit", "story": "Story"},
+  "titles": {"index": "Home", "news": "News", "store": "Store", "roadmap": "Roadmap", "codes": "Codes", "press": "Press kit", "privacy": "Privacy", "thanks": "Thank you", "story": "Story", "secrets": "Secrets"},
   "descriptions": {
     "index": "A cosy tower defense on Roblox with a mystery underneath: plant defenders, hold the Riot until dawn, and find the secrets old Fennick left behind.",
     "news": "Updates and devlog for Defend a Garden, a story-driven garden tower defense on Roblox.",
@@ -15,7 +15,9 @@
     "codes": "Active Defend a Garden codes, checked by the developer, and how to redeem them.",
     "press": "Press kit for Defend a Garden: fact sheet, description, screenshots and icon.",
     "privacy": "This website collects nothing: no cookies, no analytics, no accounts.",
-    "thanks": "The people who help the garden grow, and how a grown-up can support the game."
+    "thanks": "The people who help the garden grow, and how a grown-up can support the game.",
+    "story": "The story of the garden, chapter by chapter, as far as the game has gone.",
+    "secrets": "Hints to the garden's secrets, with the answers hidden until you ask."
   },
   "hero_eyebrow": "A garden tower defense on Roblox",
   "hero_title": "The garden grows too fast. Every night, something comes for its Heart.",
@@ -148,6 +150,11 @@
   "thanks_copy": "Copy",
   "thanks_copied": "Copied",
   "thanks_fine": "Under 18? Please ask a parent first. Gifts are voluntary and buy nothing in the game; purchases happen only on Roblox.",
+  "lore_chapter": "Chapter {n}",
+  "story_lede": "Later chapters are folded: open them when you have played that far.",
+  "secrets_lede": "Every card is a hint. The answer stays hidden until you tap.",
+  "secret_reveal": "Tap to reveal",
+  "secrets_all": "All secrets",
   "disclaimer": "Defend a Garden is an independent game made on Roblox. This site is not affiliated with or endorsed by Roblox Corporation.",
   "notfound_title": "This path is overgrown",
   "notfound_text": "The page you were looking for isn't here. Head back to the garden."
