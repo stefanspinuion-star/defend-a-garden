@@ -1,0 +1,551 @@
+{
+  "craft": [
+    {
+      "id": "honey_wax",
+      "name": {
+        "en": "Honey wax",
+        "ro": "Ceară cu miere",
+        "ru": "Медовый воск"
+      },
+      "text": {
+        "en": "Clover honey ×2",
+        "ro": "Miere de trifoi ×2",
+        "ru": "Клеверный мёд ×2"
+      }
+    },
+    {
+      "id": "flax_thread",
+      "name": {
+        "en": "Flax thread",
+        "ro": "Ață de in",
+        "ru": "Нить из льнянки"
+      },
+      "text": {
+        "en": "Flax fibre ×2",
+        "ro": "Fibră de in ×2",
+        "ru": "Волокно льнянки ×2"
+      }
+    },
+    {
+      "id": "fennick_pie",
+      "name": {
+        "en": "Fennick's pie",
+        "ro": "Plăcinta lui Fennick",
+        "ru": "Пирог Фенника"
+      },
+      "text": {
+        "en": "Fresh harvest ×1, Honey wax ×1",
+        "ro": "Ceară cu miere ×1, Recoltă proaspătă ×1",
+        "ru": "Медовый воск ×1, Свежий урожай ×1"
+      }
+    },
+    {
+      "id": "tincture_base",
+      "name": {
+        "en": "Tincture base",
+        "ro": "Bază de tinctură",
+        "ru": "Настойная основа"
+      },
+      "text": {
+        "en": "Clover honey ×1, Fluff ×1",
+        "ro": "Miere de trifoi ×1, Puf ×1",
+        "ru": "Клеверный мёд ×1, Пушинка ×1"
+      }
+    },
+    {
+      "id": "herb_sachet",
+      "name": {
+        "en": "Herb sachet",
+        "ro": "Săculeț de ierburi",
+        "ru": "Травяной мешочек"
+      },
+      "text": {
+        "en": "Breeze feather ×1, Flax thread ×1",
+        "ro": "Ață de in ×1, Pană de vânt ×1",
+        "ru": "Нить из льнянки ×1, Пёрышко-ветерок ×1"
+      }
+    },
+    {
+      "id": "warm_earth",
+      "name": {
+        "en": "Warm earth",
+        "ro": "Pământ cald",
+        "ru": "Тёплая земля"
+      },
+      "text": {
+        "en": "Fresh harvest ×1, Lump of clay ×1",
+        "ro": "Bulgăre de lut ×1, Recoltă proaspătă ×1",
+        "ru": "Комок глины ×1, Свежий урожай ×1"
+      }
+    },
+    {
+      "id": "night_brew",
+      "name": {
+        "en": "Night brew",
+        "ro": "Fiertură de noapte",
+        "ru": "Ночной отвар"
+      },
+      "text": {
+        "en": "Night sap ×1, Tincture base ×1",
+        "ro": "Bază de tinctură ×1, Seva nopții ×1",
+        "ru": "Настойная основа ×1, Ночной сок ×1"
+      }
+    },
+    {
+      "id": "spark_wax",
+      "name": {
+        "en": "Spark wax",
+        "ro": "Ceară scânteietoare",
+        "ru": "Искристый воск"
+      },
+      "text": {
+        "en": "Clover honey ×1, Honey wax ×1, Spark ×1",
+        "ro": "Ceară cu miere ×1, Miere de trifoi ×1, Scânteie ×1",
+        "ru": "Искорка ×1, Клеверный мёд ×1, Медовый воск ×1"
+      }
+    },
+    {
+      "id": "dew_tonic",
+      "name": {
+        "en": "Dew tonic",
+        "ro": "Tonic de rouă",
+        "ru": "Настой росы"
+      },
+      "text": {
+        "en": "Flax thread ×1, Lantern dew ×1, Night brew ×1",
+        "ro": "Ață de in ×1, Fiertură de noapte ×1, Rouă de felinar ×1",
+        "ru": "Нить из льнянки ×1, Ночной отвар ×1, Роса фонарей ×1"
+      }
+    },
+    {
+      "id": "harvest_pie",
+      "name": {
+        "en": "Harvest pie",
+        "ro": "Plăcinta recoltei",
+        "ru": "Пирог урожая"
+      },
+      "text": {
+        "en": "Fresh harvest ×1, Little shell ×1, Spark wax ×1",
+        "ro": "Ceară scânteietoare ×1, Cochilie ×1, Recoltă proaspătă ×1",
+        "ru": "Искристый воск ×1, Свежий урожай ×1, Скорлупка ×1"
+      }
+    },
+    {
+      "id": "root_balm",
+      "name": {
+        "en": "Root balm",
+        "ro": "Balsam de rădăcină",
+        "ru": "Бальзам корня"
+      },
+      "text": {
+        "en": "Lump of clay ×1, Needle ×1, Tincture base ×1",
+        "ro": "Ac ×1, Bază de tinctură ×1, Bulgăre de lut ×1",
+        "ru": "Иголка ×1, Комок глины ×1, Настойная основа ×1"
+      }
+    },
+    {
+      "id": "rich_earth",
+      "name": {
+        "en": "Rich earth",
+        "ro": "Pământ gras",
+        "ru": "Жирная земля"
+      },
+      "text": {
+        "en": "Dew tonic ×1, Fresh harvest ×1, Root balm ×1",
+        "ro": "Balsam de rădăcină ×1, Recoltă proaspătă ×1, Tonic de rouă ×1",
+        "ru": "Бальзам корня ×1, Настой росы ×1, Свежий урожай ×1"
+      }
+    },
+    {
+      "id": "keeper_sachet",
+      "name": {
+        "en": "Keeper's sachet",
+        "ro": "Săculețul Păzitorului",
+        "ru": "Мешочек Хранителя"
+      },
+      "text": {
+        "en": "Herb sachet ×1, Silk thread ×1, Trinket ×1",
+        "ro": "Fir de mătase ×1, Nimicuț lucios ×1, Săculeț de ierburi ×1",
+        "ru": "Блестяшка ×1, Травяной мешочек ×1, Шёлковая нитка ×1"
+      }
+    },
+    {
+      "id": "keeper_tonic",
+      "name": {
+        "en": "Keeper's tonic",
+        "ro": "Tonicul Păzitorului",
+        "ru": "Тоник Хранителя"
+      },
+      "text": {
+        "en": "Dew tonic ×1, Honey wax ×1, Little spring ×1",
+        "ro": "Arcuș ×1, Ceară cu miere ×1, Tonic de rouă ×1",
+        "ru": "Медовый воск ×1, Настой росы ×1, Пружинка ×1"
+      }
+    }
+  ],
+  "critters": [
+    {
+      "id": "classic",
+      "name": {
+        "en": "Nibbler",
+        "ro": "Ronțăilă",
+        "ru": "Грызун"
+      },
+      "text": {
+        "en": "Always hungry. Always scared.",
+        "ro": "Mereu flămând. Mereu speriat.",
+        "ru": "Всегда голоден. Всегда напуган."
+      }
+    },
+    {
+      "id": "swift",
+      "name": {
+        "en": "Darter",
+        "ro": "Zvâcnilă",
+        "ru": "Стрелка"
+      },
+      "text": {
+        "en": "Faster than you. Don't chase it.",
+        "ro": "Mai iute decât tine. Nu alerga după el.",
+        "ru": "Быстрее тебя. Не догоняй."
+      }
+    },
+    {
+      "id": "spiky",
+      "name": {
+        "en": "Bramble",
+        "ro": "Mărăcine",
+        "ru": "Колючка"
+      },
+      "text": {
+        "en": "Thorns that point down.",
+        "ro": "Spini care arată în jos.",
+        "ru": "Шипы, что смотрят вниз."
+      }
+    },
+    {
+      "id": "hopper",
+      "name": {
+        "en": "Hopper",
+        "ro": "Săltăreț",
+        "ru": "Попрыгун"
+      },
+      "text": {
+        "en": "Won't be pushed. Will be punched.",
+        "ro": "Nu se lasă împins. Se lasă lovit.",
+        "ru": "Не сдвинешь. Зато можно стукнуть."
+      }
+    },
+    {
+      "id": "glowing",
+      "name": {
+        "en": "Glimmer",
+        "ro": "Licăr",
+        "ru": "Огонёк"
+      },
+      "text": {
+        "en": "A little light that makes others braver.",
+        "ro": "O luminiță care îi face pe ceilalți mai curajoși.",
+        "ru": "Маленький свет, с которым другим не страшно."
+      }
+    },
+    {
+      "id": "burrower",
+      "name": {
+        "en": "Burrower",
+        "ro": "Săpăcel",
+        "ru": "Землерой"
+      },
+      "text": {
+        "en": "Gone - and suddenly closer.",
+        "ro": "A dispărut - și deodată e mai aproape.",
+        "ru": "Исчез — и вдруг уже ближе."
+      }
+    },
+    {
+      "id": "thief",
+      "name": {
+        "en": "Snatcher",
+        "ro": "Hoțoman",
+        "ru": "Хватайка"
+      },
+      "text": {
+        "en": "It doesn't eat. It carries.",
+        "ro": "Nu mănâncă. Duce.",
+        "ru": "Не ест. Уносит."
+      }
+    },
+    {
+      "id": "summoner",
+      "name": {
+        "en": "Brood Mother",
+        "ro": "Mama Puietului",
+        "ru": "Мать выводка"
+      },
+      "text": {
+        "en": "Never comes alone.",
+        "ro": "Nu vine niciodată singură.",
+        "ru": "Никогда не приходит одна."
+      }
+    },
+    {
+      "id": "swarmling",
+      "name": {
+        "en": "Grub",
+        "ro": "Larvă",
+        "ru": "Личинка"
+      },
+      "text": {
+        "en": "Small, many, brave.",
+        "ro": "Mici, multe, curajoase.",
+        "ru": "Маленькие, многочисленные, смелые."
+      }
+    },
+    {
+      "id": "giant",
+      "name": {
+        "en": "Giant",
+        "ro": "Uriașul",
+        "ru": "Великан"
+      },
+      "text": {
+        "en": "The wall that walks.",
+        "ro": "Zidul care merge.",
+        "ru": "Стена, которая ходит."
+      }
+    },
+    {
+      "id": "root_queen",
+      "name": {
+        "en": "Root Queen",
+        "ro": "Regina Rădăcinilor",
+        "ru": "Королева корней"
+      },
+      "text": {
+        "en": "She does not come to eat.",
+        "ro": "Nu vine să mănânce.",
+        "ru": "Она приходит не есть."
+      }
+    }
+  ],
+  "crops": [
+    {
+      "growSec": 60,
+      "id": "carrot",
+      "name": {
+        "en": "Carrot",
+        "ro": "Morcov",
+        "ru": "Морковь"
+      },
+      "reward": 10,
+      "role": {
+        "en": "Quick and free",
+        "ro": "Rapid și gratis",
+        "ru": "Быстро и даром"
+      },
+      "seedPrice": 0,
+      "unlockWave": 0
+    },
+    {
+      "growSec": 180,
+      "id": "pumpkin",
+      "name": {
+        "en": "Pumpkin",
+        "ro": "Dovleac",
+        "ru": "Тыква"
+      },
+      "reward": 45,
+      "role": {
+        "en": "Slow, pays big",
+        "ro": "Lent, dar plătește mult",
+        "ru": "Долго, но щедро"
+      },
+      "seedPrice": 10,
+      "unlockWave": 3
+    },
+    {
+      "growSec": 90,
+      "id": "berry",
+      "name": {
+        "en": "Berry Bush",
+        "ro": "Tufă de fructe",
+        "ru": "Ягодный куст"
+      },
+      "picks": 6,
+      "regrowSec": 30,
+      "reward": 12,
+      "role": {
+        "en": "Bears 6 times",
+        "ro": "Rodește de 6 ori",
+        "ru": "Плодоносит 6 раз"
+      },
+      "seedPrice": 25,
+      "unlockWave": 5
+    },
+    {
+      "growSec": 90,
+      "id": "crunchpea",
+      "name": {
+        "en": "Crunch Pea",
+        "ro": "Mazăre crocantă",
+        "ru": "Хрум-горох"
+      },
+      "reward": 6,
+      "role": {
+        "en": "Pet food: +bond",
+        "ro": "Hrană pentru animale: +legătură",
+        "ru": "Корм: питомцам +узы"
+      },
+      "seedPrice": 6,
+      "unlockWave": 6
+    },
+    {
+      "growSec": 60,
+      "id": "moonbloom",
+      "name": {
+        "en": "Moonbloom",
+        "ro": "Floarea-lunii",
+        "ru": "Лунник"
+      },
+      "reward": 60,
+      "role": {
+        "en": "Ripens on a night won",
+        "ro": "Se coace într-o noapte câștigată",
+        "ru": "Спеет за выигранную ночь"
+      },
+      "seedPrice": 15,
+      "unlockWave": 8
+    },
+    {
+      "growSec": 120,
+      "id": "thistle",
+      "name": {
+        "en": "Thistle",
+        "ro": "Scaiete",
+        "ru": "Чертополох"
+      },
+      "reward": 15,
+      "role": {
+        "en": "Stings critters at the Heart",
+        "ro": "Înțeapă dăunătorii de la Inimă",
+        "ru": "Жжёт криттеров у Сердца"
+      },
+      "seedPrice": 20,
+      "unlockWave": 10
+    },
+    {
+      "growSec": 120,
+      "id": "beet",
+      "name": {
+        "en": "Honey Beet",
+        "ro": "Sfeclă de miere",
+        "ru": "Медовая свёкла"
+      },
+      "reward": 12,
+      "role": {
+        "en": "Lures a bite off the Heart",
+        "ro": "Ia mușcătura în locul Inimii",
+        "ru": "Уводит укус от Сердца"
+      },
+      "seedPrice": 30,
+      "unlockWave": 12
+    },
+    {
+      "growSec": 240,
+      "id": "rootling",
+      "name": {
+        "en": "Rootling",
+        "ro": "Mlădița Rădăcinii",
+        "ru": "Росток Корня"
+      },
+      "reward": 5,
+      "role": {
+        "en": "Each harvest: an awakening seed",
+        "ro": "Fiecare recoltă: o sămânță a trezirii",
+        "ru": "Сбор даёт Семя пробуждения"
+      },
+      "seedPrice": 60,
+      "unlockWave": 20
+    }
+  ],
+  "defenders": [
+    {
+      "id": "sprout_shooter",
+      "name": {
+        "en": "Sprout Shooter",
+        "ro": "Trăgător-lăstar",
+        "ru": "Росток-стрелок"
+      },
+      "text": {
+        "en": "General single-target damage",
+        "ro": "Daune obișnuite, o țintă",
+        "ru": "Обычный урон по одной цели"
+      }
+    },
+    {
+      "id": "thorn_bush",
+      "name": {
+        "en": "Thorn Bush",
+        "ro": "Tufa cu spini",
+        "ru": "Терновник"
+      },
+      "text": {
+        "en": "Armor piercing: answers spiky and giant",
+        "ro": "Străpunge armura: bun contra Mărăcinilor și a Uriașului",
+        "ru": "Пробивает броню: против Колючек и Великана"
+      }
+    },
+    {
+      "id": "frost_bloom",
+      "name": {
+        "en": "Frost Bloom",
+        "ro": "Floarea de ger",
+        "ru": "Морозный цветок"
+      },
+      "text": {
+        "en": "Slows fast critters",
+        "ro": "Încetinește vietățile iuți",
+        "ru": "Замедляет быстрых криттеров"
+      }
+    },
+    {
+      "id": "bomb_berry",
+      "name": {
+        "en": "Bomb Berry",
+        "ro": "Boaba-bombă",
+        "ru": "Бомбо-ягода"
+      },
+      "text": {
+        "en": "Splash: answers swarms and summons",
+        "ro": "Lovește în zonă: bună contra cetelor",
+        "ru": "Бьёт по площади: против толпы"
+      }
+    },
+    {
+      "id": "sun_lily",
+      "name": {
+        "en": "Sun Lily",
+        "ro": "Crinul de soare",
+        "ru": "Солнечная лилия"
+      },
+      "text": {
+        "en": "Economy: produces coins, does not fight",
+        "ro": "Economie: face monede, nu luptă",
+        "ru": "Экономика: даёт монеты, не сражается"
+      }
+    },
+    {
+      "id": "snare_vine",
+      "name": {
+        "en": "Snare Vine",
+        "ro": "Vița-capcană",
+        "ru": "Лоза-ловушка"
+      },
+      "text": {
+        "en": "Holds one critter in place",
+        "ro": "Ține pe loc o vietate",
+        "ru": "Держит одного криттера на месте"
+      }
+    }
+  ]
+}

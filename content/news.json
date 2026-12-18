@@ -1,204 +1,465 @@
 [
-  {
-    "id": "the-garden-asks-back",
-    "date": "2026-11-03",
-    "tag": "update",
-    "img": "pier",
-    "en": {
-      "title": "Under the fifth pedestal, the garden asks for something back",
-      "body": [
-        "Until now the garden only gave. Under the fifth pedestal someone carved an arrow pointing down and one word: GIVE.",
-        "Now you can. Hand your ready crops to the Root and you get 0 coins for them. A plain crop is worth 10 points, every 20 points is 1 favour, and favour tops out at 100.",
-        "What every Keeper gives grows a **bridge of roots** from the Old Pier towards the island on the horizon: 6 spans, 600 points each. The Root also grows it a little by itself, but the last span cannot come before 23 November.",
-        "At 40 favour the Root Queen changes. She stops at the edge of the field, your defenders hold fire for 12 seconds, and you can hand her a seed. She goes home, and the night pays the same 80 coins as beating her. Fight her or let her go home — which would you pick?"
-      ]
+ {
+  "v": 2,
+  "id": "fennicks-belt",
+  "date": "2026-12-18",
+  "tag": "update",
+  "en": {
+   "title": "Fennick's belt: swap in one tap, keep striking, and a hint when armor wins",
+   "fennick": [
+    "A good Keeper's hands should not have to think. I left you tools; this week the garden makes them easier to reach.",
+    "And if a critter shrugs off your blows, I will whisper which tool to take. That is what a Keeper's garden is for: nobody learns it alone."
+   ],
+   "main": [
+    {
+     "head": "One tap to swap tools",
+     "before": "",
+     "after": "",
+     "text": "Got two or more of Fennick's tools? A new button beside your attack swaps to the one you used last. On a keyboard press X, or 1 to 6 to pick directly (the six keys are fixed slots, one per tool, so your hand learns them once); on a gamepad press D-pad right. With three tools or more, hold the swap button to pick any of them. The skill ring now tells the truth about when your skill is ready after a swap."
     },
-    "ro": {
-      "title": "Sub al cincilea piedestal, grădina cere ceva înapoi",
-      "body": [
-        "Până acum grădina doar dădea. Sub al cincilea piedestal cineva a scrijelit o săgeată în jos și un singur cuvânt: DĂ.",
-        "Acum poți. Dă-i Rădăcinii recoltele gata și primești 0 monede pe ele. O recoltă obișnuită face 10 puncte, la fiecare 20 de puncte primești 1 bunăvoință, iar bunăvoința urcă până la 100.",
-        "Ce dă fiecare Păzitor crește un **pod de rădăcini** de la Cheiul Vechi spre insula de la orizont: 6 deschideri, câte 600 de puncte. Rădăcina îl crește și singură, puțin câte puțin, dar ultima deschidere nu poate apărea înainte de 23 noiembrie.",
-        "La 40 de bunăvoință, Regina Rădăcinilor se schimbă. Se oprește la marginea câmpului, apărătorii nu trag 12 secunde și îi poți da o sămânță. Ea pleacă acasă, iar noaptea plătește aceleași 80 de monede ca o victorie. Te lupți cu ea sau o lași să plece?"
-      ]
+    {
+     "head": "A strike that listens",
+     "before": "",
+     "after": "",
+     "text": "Press and hold the attack to keep striking. Strike at a critter beside or behind you and your Keeper now turns to face it as the blow lands."
     },
-    "ru": {
-      "title": "Под пятым постаментом сад впервые просит что-то вернуть",
-      "body": [
-        "До сих пор сад только давал. Под пятым постаментом кто-то вырезал стрелку вниз и одно слово: ОТДАЙ.",
-        "Теперь можно. Отдай Корню готовый урожай — монет за него 0. Обычный урожай стоит 10 очков, каждые 20 очков — 1 благосклонность, максимум 100.",
-        "Всё, что отдают Хранители, растит **мост корней** от Старого причала к острову на горизонте: 6 пролётов по 600 очков. Корень растит его и сам, понемногу, но последний пролёт не появится раньше 23 ноября.",
-        "При благосклонности 40 Королева Корней меняется. Она останавливается на краю поля, защитники 12 секунд не стреляют, и ей можно отдать семя. Она уходит домой, а ночь платит те же 80 монет, что и победа. Сражаться или отпустить — что выберешь ты?"
-      ]
+    {
+     "head": "Fennick's Slingshot",
+     "before": "",
+     "after": "",
+     "text": "After your third night the garden hands you Fennick's Slingshot. The first dawns now point you to the next night instead of sending you away, and the day always shows a goal: the countdown to the slingshot for new Keepers, your record chase for veterans. Fennick left his tins by the pond for a reason: a slingshot is not for hurting, but for landing exactly where you mean to."
+    },
+    {
+     "head": "Fennick knows your enemies",
+     "before": "",
+     "after": "",
+     "text": "When an armored critter like the Bramble shows up and the tool in your hand barely scratches it, the swap card glows and Fennick whispers which tool cuts through armor. The Slingshot is one: its stone pierces the shell that shrugs off a punch. A blow that pierces armor now shows a \"!\" next to the number, on the right critter, even on the Giant."
     }
+   ],
+   "more": [
+    "The Watering Can now opens at wave 6, splashes four critters and slows them, and is the first tool a Keeper can buy.",
+    "At night, up to two markers at the edge of the screen point to the critters nearest the Heart that you cannot see, and one points to the Heart itself when it is out of frame.",
+    "A number key whose tool you do not own yet simply does nothing, and a key never changes its meaning when you find a new tool.",
+    "Swings at the very edge of your reach now land instead of whiffing.",
+    "On phones, the lightning and heart cards keep their place at night when a bed ripens."
+   ],
+   "riddle": "Fennick's tins still stand by the pond. What did he say a slingshot is for?",
+   "question": "Which tool do you swap to most? Tell us on Discord."
   },
-  {
-    "id": "chapter-2",
-    "date": "2026-10-18",
-    "tag": "story",
-    "img": "constellation",
-    "en": {
-      "title": "Chapter 2: 17 new secrets, and a sky that keeps the Riot's clock",
-      "body": [
-        "The garden has nights now. Every Riot comes at midnight: the sun sets while you garden, and dawn only comes after you hold the night.",
-        "Look up. Twelve stars hang over the field in the shape of a tree growing upside down. One of them lights for every secret of the garden you find.",
-        "Chapter 2, **Whispers from Below**, adds 17 new secrets. Some wait on a new path around the island: the old pier that looks out at a little island on the horizon, a burrow on the south beach, the north cliff where roots break through the ground. Four of them are only in the night sky. Fennick's last pages are still out there."
-      ]
+  "ro": {
+   "title": "Cureaua lui Fennick: schimbi unealta dintr-o atingere, lovești cât ții apăsat și primești un sfat când armura câștigă",
+   "fennick": [
+    "Mâinile unui Păzitor bun n-ar trebui să stea pe gânduri. Ți-am lăsat unelte; săptămâna asta grădina le face mai ușor de ajuns.",
+    "Iar dacă o vietate se scutură de loviturile tale, îți voi șopti ce unealtă să iei. Pentru asta e grădina unui Păzitor: nimeni nu învață singur."
+   ],
+   "main": [
+    {
+     "head": "O atingere și schimbi unealta",
+     "before": "",
+     "after": "",
+     "text": "Ai două sau mai multe unelte de-ale lui Fennick? Un buton nou lângă atac te duce la cea folosită ultima oară. Pe tastatură apeși X, sau de la 1 la 6 ca să alegi direct (cele șase taste sunt locuri fixe, câte una pentru fiecare unealtă, deci mâna le învață o singură dată); pe gamepad apeși D-pad dreapta. Cu trei unelte sau mai multe, ține apăsat butonul de schimbare ca să alegi oricare. Inelul abilității spune acum adevărul despre când e gata abilitatea după o schimbare."
     },
-    "ro": {
-      "title": "Capitolul 2: 17 secrete noi și un cer care ține ceasul Răzmeriței",
-      "body": [
-        "Grădina are acum nopți. Fiecare Răzmeriță vine la miezul nopții: soarele apune cât lucrezi în grădină, iar zorii vin doar după ce ții noaptea.",
-        "Uită-te în sus. Douăsprezece stele atârnă deasupra câmpului în forma unui copac care crește cu capul în jos. Câte una se aprinde pentru fiecare secret al grădinii pe care îl găsești.",
-        "Capitolul 2, **Șoapte de dedesubt**, aduce 17 secrete noi. Unele așteaptă pe o cărare nouă în jurul insulei: cheiul vechi cu fața spre o insuliță de la orizont, o vizuină pe plaja de sud, faleza de nord unde rădăcinile răzbat prin pământ. Patru sunt doar pe cerul nopții. Ultimele pagini ale lui Fennick sunt încă acolo."
-      ]
+    {
+     "head": "O lovitură care ascultă",
+     "before": "",
+     "after": "",
+     "text": "Ține apăsat atacul ca să lovești în continuare, fără să mai apeși la fiecare lovitură. Lovește o vietate de lângă tine sau din spatele tău, iar Păzitorul tău se întoarce acum spre ea în clipa în care ajunge lovitura."
     },
-    "ru": {
-      "title": "Глава 2: 17 новых секретов и небо, по которому идут часы Бунта",
-      "body": [
-        "В саду теперь есть ночи. Каждый Бунт приходит в полночь: солнце садится, пока ты возишься с грядками, а рассвет наступает, только если ты выстоял ночь.",
-        "Посмотри вверх. Над полем висят двенадцать звёзд в форме дерева, растущего вниз головой. За каждый найденный секрет сада загорается одна из них.",
-        "Глава 2, **«Шёпот снизу»**, добавляет 17 новых секретов. Часть ждёт на новой тропе вокруг острова: старый причал, глядящий на островок у горизонта, нора на южном пляже, северный обрыв, где корни прорываются из земли. Четыре — только в ночном небе. Последние страницы Фенника всё ещё где-то там."
-      ]
+    {
+     "head": "Praștia lui Fennick",
+     "before": "",
+     "after": "",
+     "text": "După a treia noapte, grădina îți dă Praștia lui Fennick. Primele zori te trimit acum spre noaptea următoare, nu te trimit departe, iar ziua arată mereu un țel: numărătoarea până la praștie pentru Păzitorii noi, goana după recordul tău pentru cei cu experiență. Fennick și-a lăsat cutiile lângă iaz cu un rost: praștia nu e ca să rănești, ci ca să nimerești exact unde vrei."
+    },
+    {
+     "head": "Fennick își cunoaște dușmanii",
+     "before": "",
+     "after": "",
+     "text": "Când apare o vietate cu armură, ca Mărăcinele, iar unealta din mână abia o zgârie, cartonașul de schimbare strălucește și Fennick șoptește ce unealtă taie prin armură. O lovitură care străpunge armura arată acum un „!” lângă număr, pe vietatea potrivită, chiar și pe Uriaș. Praștia e una dintre ele: piatra ei străpunge carapacea care se scutură de pumn."
     }
+   ],
+   "more": [
+    "Stropitoarea se deschide acum la valul 6, stropește patru vietăți și le încetinește, și e prima unealtă pe care o poate cumpăra un Păzitor.",
+    "Noaptea, până la două semne de la marginea ecranului arată spre vietățile cele mai apropiate de Inimă pe care nu le vezi, iar unul arată spre Inimă când e în afara cadrului.",
+    "O tastă numerică a cărei unealtă nu o ai încă nu face nimic, iar o tastă nu-și schimbă niciodată sensul când găsești o unealtă nouă.",
+    "Loviturile de la marginea razei tale de atac ating acum ținta, în loc să dea în gol.",
+    "Pe telefoane, cartonașele cu fulger și cu inimă își păstrează locul noaptea când se coace un strat."
+   ],
+   "riddle": "Cutiile lui Fennick încă stau lângă iaz. Pentru ce a spus el că e praștia?",
+   "question": "Spre ce unealtă schimbi cel mai des? Spune-ne pe Discord."
   },
-  {
-    "id": "the-story-begins",
-    "date": "2026-10-16",
-    "tag": "story",
-    "img": "night-garden",
-    "en": {
-      "title": "The Keeper's Garden: the story begins",
-      "body": [
-        "Far out in a warm sea grows a garden that grows too fast. Old Fennick kept it for years — until one autumn night he lit every lantern and was gone.",
-        "New in the game: a storybook intro (replay it any time: Menu → Story); every critter in the Almanac now has its own story; and **Secrets of the Garden**, 20 hidden fragments of the story. Every Keeper finds different ones.",
-        "Found a secret? Tell us which one — nobody holds them all."
-      ]
+  "ru": {
+   "title": "Пояс Фенника: смена инструмента одним касанием, удар на удержании и подсказка, когда побеждает броня",
+   "fennick": [
+    "Руки хорошего Хранителя не должны думать. Я оставил тебе инструменты, а на этой неделе сад сделал их ближе.",
+    "А если криттер стряхивает твои удары, я шепну, какой инструмент взять. Для того и сад Хранителя: никто не учится этому в одиночку."
+   ],
+   "main": [
+    {
+     "head": "Смена инструмента одним касанием",
+     "before": "",
+     "after": "",
+     "text": "Есть два инструмента Фенника или больше? Новая кнопка рядом с атакой переключает на тот, что был в руке до этого. На клавиатуре — X или клавиши от 1 до 6 для прямого выбора (шесть клавиш — постоянные места, по одному на инструмент, рука выучит их один раз); на геймпаде — D-pad вправо. Если инструментов три и больше, удержи кнопку смены и выбери любой. Кольцо навыка после смены теперь честно показывает, когда навык готов."
     },
-    "ro": {
-      "title": "Grădina Păzitorului: începe povestea",
-      "body": [
-        "Departe, într-o mare caldă, crește o grădină care crește prea repede. Bătrânul Fennick a îngrijit-o ani la rând — până într-o noapte de toamnă, când a aprins toate felinarele și a dispărut.",
-        "Nou în joc: o introducere ca o carte de povești (o revezi oricând: Meniu → Poveste); fiecare vietate din Almanah are acum povestea ei; și **Secretele Grădinii**, 20 de fragmente ascunse ale poveștii. Fiecare Păzitor le găsește pe altele.",
-        "Ai găsit un secret? Spune-ne care — nimeni nu le are pe toate."
-      ]
+    {
+     "head": "Удар, который слушается",
+     "before": "",
+     "after": "",
+     "text": "Зажми атаку, чтобы бить дальше, не нажимая на каждый удар заново. Бьёшь криттера сбоку или за спиной — Хранитель теперь поворачивается к нему в момент удара."
     },
-    "ru": {
-      "title": "Сад Хранителя: история начинается",
-      "body": [
-        "Далеко в тёплом море растёт сад, который растёт слишком быстро. Старый Фенник хранил его много лет — пока однажды осенней ночью не зажёг все фонари и не исчез.",
-        "Новое в игре: вступление-книжка (пересмотреть в любой момент: Меню → История); у каждого криттера в Альманахе теперь своя история; и **Секреты сада** — 20 спрятанных фрагментов истории. Каждый Хранитель находит свои.",
-        "Нашёл секрет? Расскажи, какой — всех нет ни у кого."
-      ]
+    {
+     "head": "Рогатка Фенника",
+     "before": "",
+     "after": "",
+     "text": "После третьей ночи сад дарит тебе рогатку Фенника. Первые рассветы теперь ведут тебя к следующей ночи, а не уводят прочь, и днём всегда есть цель: отсчёт до рогатки для новых Хранителей, погоня за рекордом для бывалых. Фенник не зря оставил банки у пруда: рогатка не для того, чтобы ранить, а чтобы попасть ровно туда, куда хочешь."
+    },
+    {
+     "head": "Фенник знает твоих врагов",
+     "before": "",
+     "after": "",
+     "text": "Когда выходит криттер в броне вроде Колючки, а инструмент в руке его почти не берёт, карточка смены светится, и Фенник шепчет, какой инструмент пробивает броню. Рогатка из таких: её камень пробивает панцирь, который не берёт кулак. Удар, пробивший броню, теперь показывает «!» рядом с числом — у нужного криттера, даже у Великана."
     }
-  },
-  {
-    "id": "three-weapons",
-    "date": "2026-10-09",
-    "tag": "update",
-    "en": {
-      "title": "3 weapons, 3 skills: Rake, Slingshot, Watering Can",
-      "body": [
-        "You can fight with more than your fists now. Three of Fennick's tools, each with its own skill:",
-        "**Rake** (wave 5) sweeps up to 3 critters around you; its skill Whirl hits everything nearby. **Slingshot** (wave 12) hits from 30 studs away and its seeds pierce armour; its skill Volley fires 4 seeds at once. **Watering Can** (wave 20) splashes 3 critters and slows them by 30%; its skill Downpour slows everything nearby by 50%.",
-        "Each one unlocks when you win that wave, costs 200 / 600 / 1200 coins, and upgrades to Lv.5. Which one would you pick first?"
-      ]
-    },
-    "ro": {
-      "title": "3 arme, 3 abilități: Grebla, Praștia, Stropitoarea",
-      "body": [
-        "Acum te poți lupta cu mai mult decât pumnii. Trei unelte ale lui Fennick, fiecare cu abilitatea ei:",
-        "**Grebla** (valul 5) mătură până la 3 vietăți din jur; abilitatea Vârtej lovește tot ce e aproape. **Praștia** (valul 12) lovește de la 30 de unități, iar semințele ei străpung armura; abilitatea Salvă trage 4 semințe deodată. **Stropitoarea** (valul 20) stropește 3 vietăți și le încetinește cu 30%; abilitatea Ploaie torențială încetinește tot ce e aproape cu 50%.",
-        "Fiecare se deblochează când câștigi valul acela, costă 200 / 600 / 1200 de monede și se îmbunătățește până la Nv.5. Pe care ai alege-o prima?"
-      ]
-    },
-    "ru": {
-      "title": "3 оружия, 3 навыка: Грабли, Рогатка, Лейка",
-      "body": [
-        "Теперь можно драться не только кулаками. Три инструмента Фенника, у каждого свой навык:",
-        "**Грабли** (волна 5) задевают до 3 криттеров вокруг; навык «Вихрь» бьёт всех рядом. **Рогатка** (волна 12) бьёт с 30 шагов, её семена пробивают броню; навык «Залп» — 4 семени сразу. **Лейка** (волна 20) окатывает 3 криттеров и замедляет их на 30 %; навык «Ливень» замедляет всех рядом на 50 %.",
-        "Каждое открывается победой на своей волне, стоит 200 / 600 / 1200 монет и улучшается до 5-го уровня. Что возьмёшь первым?"
-      ]
-    }
-  },
-  {
-    "id": "rainbow-odds",
-    "date": "2026-09-11",
-    "tag": "notes",
-    "en": {
-      "title": "1 in 1000 crops turn Rainbow",
-      "body": [
-        "Rainbow is the rarest mutation in the game: a 0.1% roll, worth 25× a normal harvest. For comparison, Blessed rolls 15% of the time for 2×, and Golden rolls 1% for 8×.",
-        "Nothing about the odds changes if you spend Robux. They're the same for everyone, every time."
-      ]
-    },
-    "ro": {
-      "title": "1 din 1000 de recolte devine Curcubeu",
-      "body": [
-        "Curcubeul este cea mai rară mutație din joc: 0,1% șanse, valorează de 25 de ori o recoltă obișnuită. Pentru comparație, Binecuvântata apare în 15% din cazuri pentru ×2, iar Aurie în 1% pentru ×8.",
-        "Șansele nu se schimbă deloc dacă cheltui Robux. Sunt aceleași pentru toți, de fiecare dată."
-      ]
-    },
-    "ru": {
-      "title": "1 урожай из 1000 становится радужным",
-      "body": [
-        "Радужный — самая редкая мутация в игре: шанс 0,1 %, стоит в 25 раз больше обычного урожая. Для сравнения: благословенный выпадает в 15 % случаев за ×2, золотой — в 1 % за ×8.",
-        "Шансы никак не меняются, если тратить Robux. Они одинаковые для всех и всегда."
-      ]
-    }
-  },
-  {
-    "id": "the-snatcher",
-    "date": "2026-09-11",
-    "tag": "notes",
-    "img": "riot",
-    "en": {
-      "title": "The Snatcher doesn't eat your crop",
-      "body": [
-        "It runs off with it instead. 28 HP, speed 12 — faster than you — and if it reaches the arena edge, your crop is gone.",
-        "But catch it before that, and you lose nothing at all. Not partial credit — nothing. A loss you can still turn into zero cost."
-      ]
-    },
-    "ro": {
-      "title": "Hoțul nu-ți mănâncă recolta",
-      "body": [
-        "Fuge cu ea. 28 de vieți, viteză 12 — mai rapid decât tine — și dacă ajunge la marginea arenei, recolta e pierdută.",
-        "Dar prinde-l înainte și nu pierzi absolut nimic. Nu o parte — nimic. O pierdere pe care o mai poți transforma în zero."
-      ]
-    },
-    "ru": {
-      "title": "Воришка не ест твой урожай",
-      "body": [
-        "Он убегает с ним. 28 здоровья, скорость 12 — быстрее тебя, — и если добежит до края арены, урожай пропал.",
-        "Но поймай его раньше — и ты не теряешь ничего. Не часть, а совсем ничего. Потеря, которую ещё можно обнулить."
-      ]
-    }
-  },
-  {
-    "id": "the-giant",
-    "date": "2026-09-10",
-    "tag": "notes",
-    "img": "boss-sky",
-    "en": {
-      "title": "176 punches to kill the Giant",
-      "body": [
-        "The Giant has 220 HP, so you would expect 55 punches. It takes 176.",
-        "Every 20% of health it loses, its armour steps up. Your punch does 2 damage for the first 40% of its health, then 1 for the remaining 60%. It gets harder as it dies, which is why you cannot burst it down — and why spending a launch charge on it is worth it. The Root Queen has double the health (440) and still dies faster."
-      ]
-    },
-    "ro": {
-      "title": "176 de pumni ca să învingi Uriașul",
-      "body": [
-        "Uriașul are 220 de vieți, așa că te-ai aștepta la 55 de pumni. Îi trebuie 176.",
-        "La fiecare 20% de viață pierdută, armura lui crește. Pumnul tău face 2 daune în primele 40% din viața lui, apoi 1 în restul de 60%. Devine mai greu pe măsură ce moare — de aceea nu-l poți dărâma dintr-odată și de aceea merită o încărcătură de lansare. Regina Rădăcinilor are viață dublă (440) și tot moare mai repede."
-      ]
-    },
-    "ru": {
-      "title": "176 ударов, чтобы победить Великана",
-      "body": [
-        "У Великана 220 здоровья — казалось бы, хватит 55 ударов. Нужно 176.",
-        "С каждыми потерянными 20 % здоровья его броня крепнет. Удар кулаком наносит 2 урона в первые 40 % его здоровья и 1 — в остальные 60 %. Чем ближе к концу, тем труднее, поэтому его не снести рывком и на него стоит потратить заряд запуска. У Королевы Корней здоровья вдвое больше (440), а умирает она всё равно быстрее."
-      ]
-    }
+   ],
+   "more": [
+    "Лейка теперь открывается на 6-й волне, обливает четверых криттеров и замедляет их, и это первый инструмент, который может купить Хранитель.",
+    "Ночью до двух меток у края экрана указывают на ближайших к Сердцу криттеров, которых ты не видишь, а ещё одна — на само Сердце, когда его нет в кадре.",
+    "Клавиша с цифрой, чей инструмент у тебя ещё не найден, просто ничего не делает, а смысл клавиши не меняется, когда находишь новый инструмент.",
+    "Удары на самом краю досягаемости теперь попадают, а не мажут.",
+    "На телефонах карточки с молнией и сердцем остаются на месте ночью, когда созревает грядка."
+   ],
+   "riddle": "Банки Фенника всё ещё стоят у пруда. Для чего, по его словам, рогатка?",
+   "question": "На какой инструмент ты переключаешься чаще всего и удобно ли тебе на телефоне, клавиатуре или геймпаде? Расскажи в Discord."
   }
+ },
+ {
+  "v": 2,
+  "id": "new-faces-of-the-night",
+  "date": "2026-12-17",
+  "tag": "update",
+  "en": {
+   "title": "New faces for the night: the Darter, the Bramble, the Hopper and the Glimmer",
+   "fennick": [
+    "I know every critter that runs across my field, and this week they got new faces. Come and look closely.",
+    "Follow the lantern, if you can find it. Do not be afraid of the new faces: they were never afraid of you."
+   ],
+   "main": [
+    {
+     "head": "The Darter",
+     "before": "",
+     "after": "",
+     "text": "The fast blue critter that joins the night from the third night is now a lean little sprinter: long legs, leaf wings swept back, a whip tail and the family's big eyes and sprout. It is still exactly as quick as you on foot, so a launch (drag it and let go) is the way to catch it. It runs straight for the Heart and does not wander, so give it your first shot. Watch where it looks as it runs: always down."
+    },
+    {
+     "head": "The Bramble",
+     "before": "",
+     "after": "",
+     "text": "The thorny critter that joins from the fifth night now wears a shell of big overlapping plates with a fringe of soil-tipped thorns, and a soft hedgehog face peeks out from under the front. Punches still barely scratch it, so launch it to break its guard. For a few seconds after a good launch the shell stands open, and then your punches count in full. Look closely at its thorns: every one points at the ground."
+    },
+    {
+     "head": "The Hopper",
+     "before": "",
+     "after": "",
+     "text": "From the seventh night comes the springy one: a plump saffron seed-toad with warty skin, big drum haunches and root-like toes. It barely budges when you drag it, so punch it, and keep your distance when it crouches to pounce, because it leaps at a Keeper who comes close and shoves them back. When you calm one, look at its feet: they are covered in fine golden dust, the same dust that is in your beds."
+    },
+    {
+     "head": "The Glimmer",
+     "before": "",
+     "after": "",
+     "text": "The little light of the night is now a small lamplighter under a hood of leaves, with a real lantern swinging over its head. Follow the lantern: calm the Glimmer first and its friends are easier to push. It makes a good first target, and it comes from the ninth night. Its light is not its own: it glows brighter near the Heart, as if remembering it."
+    }
+   ],
+   "more": [
+    "The Giant has been remade too, with bark furrows, sap veins and a crown of leaf shards.",
+    "The Heart's tree, the Thorn Bush, the Snare Vine, the Frost Bloom, the Sun Lily and the Bomb Berry all have new looks.",
+    "The Heart's sapling: your best nights now grow a young tree beside the Heart, one stage after nights 1, 2, 3, 5, 8, 16, 32 and 64, until it holds a glowing seed of its own. A sign by it says when it grows next.",
+    "Standing right under a lantern no longer covers half your screen with glowing circles. Nights at the spawn are easier on phones and tablets."
+   ],
+   "riddle": "A calmed critter never runs away from you. It runs past you. Watch where it looks, and tell us what you think it sees.",
+   "question": "Which of the four new faces is your favourite? Tell us on Discord."
+  },
+  "ro": {
+   "title": "Chipuri noi pentru noapte: Zvâcnilă, Mărăcine, Săltăreț și Licăr",
+   "fennick": [
+    "Știu fiecare vietate care aleargă prin câmpul meu, iar săptămâna asta au primit chipuri noi. Vino să te uiți cu atenție.",
+    "Urmărește felinarul, dacă îl găsești. Nu te teme de chipurile noi: ele nu s-au temut niciodată de tine."
+   ],
+   "main": [
+    {
+     "head": "Zvâcnilă",
+     "before": "",
+     "after": "",
+     "text": "Vietatea albastră și rapidă care se alătură nopții din a treia noapte e acum o mică alergătoare zveltă: picioare lungi, aripi de frunze date pe spate, coadă-bici, ochii mari ai familiei și un lăstar. Tot atât de iute ca tine pe jos, așa că lansarea (o tragi și dai drumul) e felul de a o prinde. Aleargă direct spre Inimă și nu se abate, deci dă-i prima ta lovitură. Uită-te încotro privește în fugă: mereu în jos."
+    },
+    {
+     "head": "Mărăcine",
+     "before": "",
+     "after": "",
+     "text": "Vietatea țepoasă care se alătură din a cincea noapte poartă acum o carapace de plăci mari suprapuse, cu o franjură de țepi cu vârful în pământ, iar un chip moale de arici se ițește pe dedesubt, în față. Loviturile tot abia o zgârie, așa că lansează-o ca să-i rupi garda. Câteva secunde după o lansare bună carapacea rămâne deschisă, iar loviturile tale contează atunci din plin. Uită-te la țepii ei: fiecare arată spre pământ."
+    },
+    {
+     "head": "Săltăreț",
+     "before": "",
+     "after": "",
+     "text": "Din a șaptea noapte vine cel săltăreț: o broască-sămânță șofrănie și durdulie, cu pielea cu negi, coapse late ca toba și degete ca rădăcinile. Abia se mișcă dacă o tragi, așa că lovește-o cu pumnul și ține-te la distanță când se ghemuiește să sară, fiindcă sare spre Păzitorul care se apropie și îl împinge înapoi. Când liniștești unul, uită-te la picioarele lui: sunt acoperite de praf fin de aur, același praf care e în straturile tale."
+    },
+    {
+     "head": "Licăr",
+     "before": "",
+     "after": "",
+     "text": "Mica lumină a nopții e acum un mic aprinzător de felinare sub o glugă de frunze, cu un felinar adevărat care se leagănă deasupra capului. Urmărește felinarul: liniștește întâi Licărul și prietenii lui se împing mai ușor. E o țintă bună la început și vine din a noua noapte. Lumina lui nu e a lui: strălucește mai tare lângă Inimă, de parcă și-ar aminti de ea."
+    }
+   ],
+   "more": [
+    "Și Uriașul a fost refăcut, cu brazde de scoarță, vene de sevă și o coroană de așchii de frunze.",
+    "Copacul Inimii, Tufa cu spini, Vița-capcană, Floarea de ger, Crinul de soare și Boaba-bombă au și ele chipuri noi.",
+    "Puietul Inimii: cele mai bune nopți ale tale cresc acum un copăcel lângă Inimă, câte o treaptă după nopțile 1, 2, 3, 5, 8, 16, 32 și 64, până ține în el o sămânță care strălucește. Un indicator de lângă el spune când mai crește.",
+    "Dacă stai chiar sub un felinar, cercurile luminoase nu-ți mai acoperă jumătate din ecran. Nopțile de la punctul de apariție sunt mai ușoare pe telefoane și tablete."
+   ],
+   "riddle": "O vietate liniștită nu fuge niciodată de tine. Fuge pe lângă tine. Uită-te încotro privește și spune-ne ce crezi că vede.",
+   "question": "Care dintre cele patru chipuri noi e preferatul tău? Spune-ne pe Discord."
+  },
+  "ru": {
+   "title": "Новые лица ночи: Стрелка, Колючка, Попрыгун и Огонёк",
+   "fennick": [
+    "Я знаю каждого криттера, что бегает по моему полю, а на этой неделе у них появились новые лица. Подойди и рассмотри.",
+    "Иди за фонарём, если найдёшь его. Новых лиц не бойся: они никогда не боялись тебя."
+   ],
+   "main": [
+    {
+     "head": "Стрелка",
+     "before": "",
+     "after": "",
+     "text": "Быстрый синий криттер, который выходит в ночь с третьей ночи, теперь стройный спринтер: длинные ноги, листовые крылья назад, хвост-плеть, большие глаза семейства и росток. На своих двоих он всё так же быстр, как и ты, поэтому поймать его можно запуском: потяни его и отпусти. Он бежит прямо к Сердцу и не петляет, так что дай ему свой первый выстрел. Посмотри, куда он глядит на бегу: всегда вниз."
+    },
+    {
+     "head": "Колючка",
+     "before": "",
+     "after": "",
+     "text": "Колючий криттер, что приходит с пятой ночи, теперь носит панцирь из крупных налезающих пластин и бахрому шипов с земляными кончиками, а из-под переднего края выглядывает мягкая мордочка ежа. Кулаки её по-прежнему почти не берут, поэтому запускай её, чтобы сломать защиту. Несколько секунд после удачного запуска панцирь стоит открытым, и тогда твои удары идут в полную силу. Присмотрись к её шипам: каждый смотрит в землю."
+    },
+    {
+     "head": "Попрыгун",
+     "before": "",
+     "after": "",
+     "text": "С седьмой ночи выходит прыгучий: пухлая шафрановая жаба-семечко с бородавчатой кожей, бёдрами-барабанами и пальцами как корешки. Когда его тянешь, он почти не сдвигается, так что бей кулаком и держи дистанцию, когда он приседает перед прыжком: он прыгает на Хранителя, который подошёл близко, и отбрасывает его. Когда успокоишь такого, посмотри на его лапки: они в тонкой золотой пыли, той же, что у тебя на грядках."
+    },
+    {
+     "head": "Огонёк",
+     "before": "",
+     "after": "",
+     "text": "Маленький свет ночи теперь крошечный фонарщик под капюшоном из листьев, а над головой у него качается настоящий фонарь. Иди за фонарём: успокой Огонька первым, и его друзей будет легче толкать. Хорошая первая цель, а приходит он с девятой ночи. Его свет не его собственный: рядом с Сердцем он горит ярче, будто вспоминает его."
+    }
+   ],
+   "more": [
+    "Великана тоже переделали: борозды коры, жилы сока и корона из листовых осколков.",
+    "У дерева Сердца, Куста шипов, Лозы-ловушки, Морозного цветка, Солнечной лилии и Ягоды-бомбы тоже новый облик.",
+    "Росток Сердца: твои лучшие ночи теперь выращивают у Сердца молодое деревце — по ступеньке после ночей 1, 2, 3, 5, 8, 16, 32 и 64, пока на нём не засветится собственное семя. Табличка рядом подскажет, когда оно вырастет дальше.",
+    "Если встать прямо под фонарём, светящиеся круги больше не закрывают пол-экрана. Ночи у места появления легче идут на телефонах и планшетах."
+   ],
+   "riddle": "Успокоенный криттер никогда не убегает от тебя. Он пробегает мимо. Посмотри, куда он глядит, и скажи нам, что, по-твоему, он видит.",
+   "question": "Кто из четырёх новых лиц тебе нравится больше всех? Расскажи в Discord."
+  }
+ },
+ {
+  "id": "the-garden-asks-back",
+  "date": "2026-11-03",
+  "tag": "update",
+  "img": "pier",
+  "en": {
+   "title": "Under the fifth pedestal, the garden asks for something back",
+   "body": [
+    "Until now the garden only gave. Under the fifth pedestal someone carved an arrow pointing down and one word: GIVE.",
+    "Now you can. Hand your ready crops to the Root and you get 0 coins for them. A plain crop is worth 10 points, every 20 points is 1 favour, and favour tops out at 100.",
+    "What every Keeper gives grows a **bridge of roots** from the Old Pier towards the island on the horizon: 6 spans, 600 points each. The Root also grows it a little by itself, but the last span cannot come before 23 November.",
+    "At 40 favour the Root Queen changes. She stops at the edge of the field, your defenders hold fire for 12 seconds, and you can hand her a seed. She goes home, and the night pays the same 80 coins as beating her. Fight her or let her go home — which would you pick?"
+   ]
+  },
+  "ro": {
+   "title": "Sub al cincilea piedestal, grădina cere ceva înapoi",
+   "body": [
+    "Până acum grădina doar dădea. Sub al cincilea piedestal cineva a scrijelit o săgeată în jos și un singur cuvânt: DĂ.",
+    "Acum poți. Dă-i Rădăcinii recoltele gata și primești 0 monede pe ele. O recoltă obișnuită face 10 puncte, la fiecare 20 de puncte primești 1 bunăvoință, iar bunăvoința urcă până la 100.",
+    "Ce dă fiecare Păzitor crește un **pod de rădăcini** de la Cheiul Vechi spre insula de la orizont: 6 deschideri, câte 600 de puncte. Rădăcina îl crește și singură, puțin câte puțin, dar ultima deschidere nu poate apărea înainte de 23 noiembrie.",
+    "La 40 de bunăvoință, Regina Rădăcinilor se schimbă. Se oprește la marginea câmpului, apărătorii nu trag 12 secunde și îi poți da o sămânță. Ea pleacă acasă, iar noaptea plătește aceleași 80 de monede ca o victorie. Te lupți cu ea sau o lași să plece?"
+   ]
+  },
+  "ru": {
+   "title": "Под пятым постаментом сад впервые просит что-то вернуть",
+   "body": [
+    "До сих пор сад только давал. Под пятым постаментом кто-то вырезал стрелку вниз и одно слово: ОТДАЙ.",
+    "Теперь можно. Отдай Корню готовый урожай — монет за него 0. Обычный урожай стоит 10 очков, каждые 20 очков — 1 благосклонность, максимум 100.",
+    "Всё, что отдают Хранители, растит **мост корней** от Старого причала к острову на горизонте: 6 пролётов по 600 очков. Корень растит его и сам, понемногу, но последний пролёт не появится раньше 23 ноября.",
+    "При благосклонности 40 Королева Корней меняется. Она останавливается на краю поля, защитники 12 секунд не стреляют, и ей можно отдать семя. Она уходит домой, а ночь платит те же 80 монет, что и победа. Сражаться или отпустить — что выберешь ты?"
+   ]
+  }
+ },
+ {
+  "id": "chapter-2",
+  "date": "2026-10-18",
+  "tag": "story",
+  "img": "constellation",
+  "en": {
+   "title": "Chapter 2: 17 new secrets, and a sky that keeps the Riot's clock",
+   "body": [
+    "The garden has nights now. Every Riot comes at midnight: the sun sets while you garden, and dawn only comes after you hold the night.",
+    "Look up. Twelve stars hang over the field in the shape of a tree growing upside down. One of them lights for every secret of the garden you find.",
+    "Chapter 2, **Whispers from Below**, adds 17 new secrets. Some wait on a new path around the island: the old pier that looks out at a little island on the horizon, a burrow on the south beach, the north cliff where roots break through the ground. Four of them are only in the night sky. Fennick's last pages are still out there."
+   ]
+  },
+  "ro": {
+   "title": "Capitolul 2: 17 secrete noi și un cer care ține ceasul Răzmeriței",
+   "body": [
+    "Grădina are acum nopți. Fiecare Răzmeriță vine la miezul nopții: soarele apune cât lucrezi în grădină, iar zorii vin doar după ce ții noaptea.",
+    "Uită-te în sus. Douăsprezece stele atârnă deasupra câmpului în forma unui copac care crește cu capul în jos. Câte una se aprinde pentru fiecare secret al grădinii pe care îl găsești.",
+    "Capitolul 2, **Șoapte de dedesubt**, aduce 17 secrete noi. Unele așteaptă pe o cărare nouă în jurul insulei: cheiul vechi cu fața spre o insuliță de la orizont, o vizuină pe plaja de sud, faleza de nord unde rădăcinile răzbat prin pământ. Patru sunt doar pe cerul nopții. Ultimele pagini ale lui Fennick sunt încă acolo."
+   ]
+  },
+  "ru": {
+   "title": "Глава 2: 17 новых секретов и небо, по которому идут часы Бунта",
+   "body": [
+    "В саду теперь есть ночи. Каждый Бунт приходит в полночь: солнце садится, пока ты возишься с грядками, а рассвет наступает, только если ты выстоял ночь.",
+    "Посмотри вверх. Над полем висят двенадцать звёзд в форме дерева, растущего вниз головой. За каждый найденный секрет сада загорается одна из них.",
+    "Глава 2, **«Шёпот снизу»**, добавляет 17 новых секретов. Часть ждёт на новой тропе вокруг острова: старый причал, глядящий на островок у горизонта, нора на южном пляже, северный обрыв, где корни прорываются из земли. Четыре — только в ночном небе. Последние страницы Фенника всё ещё где-то там."
+   ]
+  }
+ },
+ {
+  "id": "the-story-begins",
+  "date": "2026-10-16",
+  "tag": "story",
+  "img": "night-garden",
+  "en": {
+   "title": "The Keeper's Garden: the story begins",
+   "body": [
+    "Far out in a warm sea grows a garden that grows too fast. Old Fennick kept it for years — until one autumn night he lit every lantern and was gone.",
+    "New in the game: a storybook intro (replay it any time: Menu → Story); every critter in the Almanac now has its own story; and **Secrets of the Garden**, 20 hidden fragments of the story. Every Keeper finds different ones.",
+    "Found a secret? Tell us which one — nobody holds them all."
+   ]
+  },
+  "ro": {
+   "title": "Grădina Păzitorului: începe povestea",
+   "body": [
+    "Departe, într-o mare caldă, crește o grădină care crește prea repede. Bătrânul Fennick a îngrijit-o ani la rând — până într-o noapte de toamnă, când a aprins toate felinarele și a dispărut.",
+    "Nou în joc: o introducere ca o carte de povești (o revezi oricând: Meniu → Poveste); fiecare vietate din Almanah are acum povestea ei; și **Secretele Grădinii**, 20 de fragmente ascunse ale poveștii. Fiecare Păzitor le găsește pe altele.",
+    "Ai găsit un secret? Spune-ne care — nimeni nu le are pe toate."
+   ]
+  },
+  "ru": {
+   "title": "Сад Хранителя: история начинается",
+   "body": [
+    "Далеко в тёплом море растёт сад, который растёт слишком быстро. Старый Фенник хранил его много лет — пока однажды осенней ночью не зажёг все фонари и не исчез.",
+    "Новое в игре: вступление-книжка (пересмотреть в любой момент: Меню → История); у каждого криттера в Альманахе теперь своя история; и **Секреты сада** — 20 спрятанных фрагментов истории. Каждый Хранитель находит свои.",
+    "Нашёл секрет? Расскажи, какой — всех нет ни у кого."
+   ]
+  }
+ },
+ {
+  "id": "three-weapons",
+  "date": "2026-10-09",
+  "tag": "update",
+  "en": {
+   "title": "3 weapons, 3 skills: Rake, Slingshot, Watering Can",
+   "body": [
+    "You can fight with more than your fists now. Three of Fennick's tools, each with its own skill:",
+    "**Rake** (wave 5) sweeps up to 3 critters around you; its skill Whirl hits everything nearby. **Slingshot** (wave 12) hits from 30 studs away and its seeds pierce armour; its skill Volley fires 4 seeds at once. **Watering Can** (wave 20) splashes 3 critters and slows them by 30%; its skill Downpour slows everything nearby by 50%.",
+    "Each one unlocks when you win that wave, costs 200 / 600 / 1200 coins, and upgrades to Lv.5. Which one would you pick first?"
+   ]
+  },
+  "ro": {
+   "title": "3 arme, 3 abilități: Grebla, Praștia, Stropitoarea",
+   "body": [
+    "Acum te poți lupta cu mai mult decât pumnii. Trei unelte ale lui Fennick, fiecare cu abilitatea ei:",
+    "**Grebla** (valul 5) mătură până la 3 vietăți din jur; abilitatea Vârtej lovește tot ce e aproape. **Praștia** (valul 12) lovește de la 30 de unități, iar semințele ei străpung armura; abilitatea Salvă trage 4 semințe deodată. **Stropitoarea** (valul 20) stropește 3 vietăți și le încetinește cu 30%; abilitatea Ploaie torențială încetinește tot ce e aproape cu 50%.",
+    "Fiecare se deblochează când câștigi valul acela, costă 200 / 600 / 1200 de monede și se îmbunătățește până la Nv.5. Pe care ai alege-o prima?"
+   ]
+  },
+  "ru": {
+   "title": "3 оружия, 3 навыка: Грабли, Рогатка, Лейка",
+   "body": [
+    "Теперь можно драться не только кулаками. Три инструмента Фенника, у каждого свой навык:",
+    "**Грабли** (волна 5) задевают до 3 криттеров вокруг; навык «Вихрь» бьёт всех рядом. **Рогатка** (волна 12) бьёт с 30 шагов, её семена пробивают броню; навык «Залп» — 4 семени сразу. **Лейка** (волна 20) окатывает 3 криттеров и замедляет их на 30 %; навык «Ливень» замедляет всех рядом на 50 %.",
+    "Каждое открывается победой на своей волне, стоит 200 / 600 / 1200 монет и улучшается до 5-го уровня. Что возьмёшь первым?"
+   ]
+  }
+ },
+ {
+  "id": "rainbow-odds",
+  "date": "2026-09-11",
+  "tag": "notes",
+  "en": {
+   "title": "1 in 1000 crops turn Rainbow",
+   "body": [
+    "Rainbow is the rarest mutation in the game: a 0.1% roll, worth 25× a normal harvest. For comparison, Blessed rolls 15% of the time for 2×, and Golden rolls 1% for 8×.",
+    "Nothing about the odds changes if you spend Robux. They're the same for everyone, every time."
+   ]
+  },
+  "ro": {
+   "title": "1 din 1000 de recolte devine Curcubeu",
+   "body": [
+    "Curcubeul este cea mai rară mutație din joc: 0,1% șanse, valorează de 25 de ori o recoltă obișnuită. Pentru comparație, Binecuvântata apare în 15% din cazuri pentru ×2, iar Aurie în 1% pentru ×8.",
+    "Șansele nu se schimbă deloc dacă cheltui Robux. Sunt aceleași pentru toți, de fiecare dată."
+   ]
+  },
+  "ru": {
+   "title": "1 урожай из 1000 становится радужным",
+   "body": [
+    "Радужный — самая редкая мутация в игре: шанс 0,1 %, стоит в 25 раз больше обычного урожая. Для сравнения: благословенный выпадает в 15 % случаев за ×2, золотой — в 1 % за ×8.",
+    "Шансы никак не меняются, если тратить Robux. Они одинаковые для всех и всегда."
+   ]
+  }
+ },
+ {
+  "id": "the-snatcher",
+  "date": "2026-09-11",
+  "tag": "notes",
+  "img": "riot",
+  "en": {
+   "title": "The Snatcher doesn't eat your crop",
+   "body": [
+    "It runs off with it instead. 28 HP, speed 12 — faster than you — and if it reaches the arena edge, your crop is gone.",
+    "But catch it before that, and you lose nothing at all. Not partial credit — nothing. A loss you can still turn into zero cost."
+   ]
+  },
+  "ro": {
+   "title": "Hoțul nu-ți mănâncă recolta",
+   "body": [
+    "Fuge cu ea. 28 de vieți, viteză 12 — mai rapid decât tine — și dacă ajunge la marginea arenei, recolta e pierdută.",
+    "Dar prinde-l înainte și nu pierzi absolut nimic. Nu o parte — nimic. O pierdere pe care o mai poți transforma în zero."
+   ]
+  },
+  "ru": {
+   "title": "Воришка не ест твой урожай",
+   "body": [
+    "Он убегает с ним. 28 здоровья, скорость 12 — быстрее тебя, — и если добежит до края арены, урожай пропал.",
+    "Но поймай его раньше — и ты не теряешь ничего. Не часть, а совсем ничего. Потеря, которую ещё можно обнулить."
+   ]
+  }
+ },
+ {
+  "id": "the-giant",
+  "date": "2026-09-10",
+  "tag": "notes",
+  "img": "boss-sky",
+  "en": {
+   "title": "176 punches to kill the Giant",
+   "body": [
+    "The Giant has 220 HP, so you would expect 55 punches. It takes 176.",
+    "Every 20% of health it loses, its armour steps up. Your punch does 2 damage for the first 40% of its health, then 1 for the remaining 60%. It gets harder as it dies, which is why you cannot burst it down — and why spending a launch charge on it is worth it. The Root Queen has double the health (440) and still dies faster."
+   ]
+  },
+  "ro": {
+   "title": "176 de pumni ca să învingi Uriașul",
+   "body": [
+    "Uriașul are 220 de vieți, așa că te-ai aștepta la 55 de pumni. Îi trebuie 176.",
+    "La fiecare 20% de viață pierdută, armura lui crește. Pumnul tău face 2 daune în primele 40% din viața lui, apoi 1 în restul de 60%. Devine mai greu pe măsură ce moare — de aceea nu-l poți dărâma dintr-odată și de aceea merită o încărcătură de lansare. Regina Rădăcinilor are viață dublă (440) și tot moare mai repede."
+   ]
+  },
+  "ru": {
+   "title": "176 ударов, чтобы победить Великана",
+   "body": [
+    "У Великана 220 здоровья — казалось бы, хватит 55 ударов. Нужно 176.",
+    "С каждыми потерянными 20 % здоровья его броня крепнет. Удар кулаком наносит 2 урона в первые 40 % его здоровья и 1 — в остальные 60 %. Чем ближе к концу, тем труднее, поэтому его не снести рывком и на него стоит потратить заряд запуска. У Королевы Корней здоровья вдвое больше (440), а умирает она всё равно быстрее."
+   ]
+  }
+ }
 ]
