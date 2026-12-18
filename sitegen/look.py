@@ -35,7 +35,7 @@ def shell(lang: str, page: str, body: str) -> str:
 <meta property="og:image" content="{SITE["siteUrl"]}/static/img/og.jpg">
 <meta property="og:url" content="{canonical}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0e1a16">
+<meta name="theme-color" content="#1B1A14">
 <link rel="icon" href="{p}static/img/favicon.png">
 <link rel="stylesheet" href="{p}static/style.css">
 </head>

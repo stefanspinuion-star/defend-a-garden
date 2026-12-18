@@ -48,6 +48,42 @@ class BuildTest(unittest.TestCase):
             self.assertEqual(guards.check_text(f.read_text("utf-8"), f.name), [])
 
 
+def _lum(hex_: str) -> float:
+    rgb = [int(hex_[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    lin = [c / 12.92 if c <= .03928 else ((c + .055) / 1.055) ** 2.4 for c in rgb]
+    return .2126 * lin[0] + .7152 * lin[1] + .0722 * lin[2]
+
+
+def contrast(a: str, b: str) -> float:
+    hi, lo = sorted((_lum(a), _lum(b)), reverse=True)
+    return (hi + .05) / (lo + .05)
+
+
+class LookTest(unittest.TestCase):
+    css = (ROOT / "static" / "style.css").read_text("utf-8")
+    tokens = dict(re.findall(r"--([a-z-]+):\s*(#[0-9A-Fa-f]{6})", css))
+    # text colour, background, minimum ratio (WCAG AA: 4.5 body text)
+    PAIRS = [("cream", "night", 4.5), ("honey", "night", 4.5), ("muted", "night", 4.5), ("cream", "panel-solid", 4.5),
+             ("muted", "panel-solid", 4.5), ("night", "amber", 4.5), ("night", "honey", 4.5), ("night", "leaf", 4.5)]
+
+    def test_palette_contrast(self):
+        for fg, bg, need in self.PAIRS:
+            ratio = contrast(self.tokens[fg], self.tokens[bg])
+            self.assertGreaterEqual(ratio, need, f"{fg} on {bg}: {ratio:.2f}")
+
+    def test_no_cream_on_leaf_or_amber(self):
+        for rule in re.findall(r"\{[^}]*\}", self.css):
+            if "color: var(--cream)" in rule:
+                self.assertNotRegex(rule, r"background(-color)?:\s*var\(--(leaf|amber)\)", rule)
+
+    def test_reduced_motion_stops_the_light(self):
+        self.assertRegex(self.css, r"prefers-reduced-motion: reduce\)\s*\{[^@]*body::before \{ animation: none")
+
+    def test_fonts_self_hosted(self):
+        for f in re.findall(r"url\((fonts/[^)]+)\)", self.css):
+            self.assertTrue((ROOT / "static" / f).exists(), f)
+
+
 class GuardTest(unittest.TestCase):
     def test_card_number_caught(self):
         self.assertTrue(guards.card_numbers("pay to 4111 1111 1111 1111 please"))
