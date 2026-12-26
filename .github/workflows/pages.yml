@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
       - name: "Site tests (guards: no card number, no third-party code)"
@@ -32,5 +32,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: docs
+      # GitHub sometimes answers "Found 0 artifact(s)" right after a good upload: try once more
+      # before failing the run (and mailing about it). A second failure stays red.
       - id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 20
+      - id: retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
