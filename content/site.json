@@ -21,10 +21,10 @@
   ],
   "roadmap": [
     {"key": "friends", "status": "planned"},
-    {"key": "chapter3", "status": "planned"},
     {"key": "big_island", "status": "live", "date": "2026-12-29"},
     {"key": "first_night", "status": "live", "date": "2026-12-28"},
     {"key": "winter_hunts", "status": "live", "date": "2026-12-01"},
+    {"key": "chapter3", "status": "live", "date": "2026-11-23"},
     {"key": "bridge_last", "status": "live", "date": "2026-11-23"},
     {"key": "boss_week", "status": "live", "date": "2026-11-09"},
     {"key": "bridge_first", "status": "live", "date": "2026-11-06"},

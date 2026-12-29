@@ -40,8 +40,8 @@
   "features_title": "What you do",
   "features": [
     {"title": "Plant defenders", "text": "Sprout Shooter, Thorn Bush, Frost Bloom, Bomb Berry, Sun Lily, Snare Vine — seeds that wake up and fight. Place them along the path and level them up."},
-    {"title": "Hold the night", "text": "Each Riot is one night. Hold the Heart until dawn with your defenders and Fennick's old tools: the Rake, the Slingshot and the Watering Can. Every 5th night, a boss."},
-    {"title": "Find the secrets", "text": "37 hidden fragments around the island: the old pier, the burrow, the cliff where roots break through. Twelve stars in the sky light up as you find them."}
+    {"title": "Hold the night", "text": "Each Riot is one night. Hold the Heart until dawn with your defenders and Fennick's six old tools, from the Rake to the Root Staff. Some nights, a boss comes too."},
+    {"title": "Find the secrets", "text": "Hidden pages all around the island: the old pier, the burrow, the cliff where roots break through. Twelve stars in the sky light up as you find them."}
   ],
   "gallery_title": "From the island",
   "gallery": [
@@ -94,7 +94,7 @@
     "boss_week": {"title": "Boss week", "text": "A week when bosses come more often than usual."},
     "first_night": {"title": "A new first night", "text": "New Keepers meet a Giant on their first night and see the sun rise over the island after it."},
     "bridge_last": {"title": "The bridge has reached the island", "text": "All six spans stand. Keepers grew them with what they gave to the Root."},
-    "chapter3": {"title": "Chapter 3", "text": "The prologue is in the garden already: the Root Queen may stop for a Keeper who has given to the Root. The rest has no date yet."},
+    "chapter3": {"title": "Chapter 3: the Root Queen", "text": "The bridge leads to her islet: Fennick's boat, a ring of old stones, and new pages of his diary. Give to the Root, and one night the Queen may stop at the edge of the field and only look at the Heart."},
     "winter_hunts": {"title": "Winter hunts", "text": "A new hunt for the secrets of the garden every week."},
     "big_island": {"title": "The island has grown", "text": "Twice as wide, with longer roads, its own music, and rain that touches your crops."},
     "friends": {"title": "Critters that trust you", "text": "We want the way a critter turns from a foe into a friend to be easier to see, from the very first nights."}
@@ -125,14 +125,14 @@
   ],
   "press_features_title": "Key features",
   "press_features": [
-    "6 defenders, 3 weapons with skills, bosses every 5th night",
-    "37 story secrets around the island and a night sky that tracks them",
+    "6 defenders, 6 tools to fight with, and boss nights",
+    "Hidden story pages around the island and a night sky that tracks them",
     "Day and night cycle: the sunset is the warning, the Riot is midnight",
-    "Weekly hunts and a shared goal: a bridge of roots that all Keepers grow together",
+    "Weekly hunts, and a bridge of roots that all Keepers grew together",
     "Every purchase has a free way to the same thing"
   ],
   "press_images_title": "Screenshots",
-  "press_images_text": "In-game captures from the live version (November 2026), HUD hidden. Click an image for the full-size file.",
+  "press_images_text": "In-game captures, HUD hidden. The island has grown since they were taken. Click an image for the full-size file.",
   "press_icon": "Game icon (PNG)",
   "press_hero": "Wide key art (JPG)",
   "press_contact_title": "Contact",

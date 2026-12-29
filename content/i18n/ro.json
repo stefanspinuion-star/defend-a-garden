@@ -40,8 +40,8 @@
   "features_title": "Ce faci",
   "features": [
     {"title": "Plantezi apărători", "text": "Trăgător-lăstar, Tufa cu spini, Floarea de ger, Boaba-bombă, Crinul de soare, Vița-capcană — semințe care se trezesc și luptă. Așază-le de-a lungul cărării și ridică-le nivelul."},
-    {"title": "Ții noaptea", "text": "Fiecare Răzmeriță e o noapte. Apără Inima până în zori cu apărătorii și cu uneltele vechi ale lui Fennick: grebla, praștia și stropitoarea. La fiecare a 5-a noapte, o căpetenie."},
-    {"title": "Găsești secretele", "text": "37 de fragmente ascunse pe insulă: cheiul vechi, vizuina, faleza unde rădăcinile ies la suprafață. Douăsprezece stele de pe cer se aprind pe măsură ce le găsești."}
+    {"title": "Ții noaptea", "text": "Fiecare Răzmeriță e o noapte. Apără Inima până în zori cu apărătorii și cu cele șase unelte vechi ale lui Fennick, de la greblă la Toiagul Rădăcinii. În unele nopți vine și o căpetenie."},
+    {"title": "Găsești secretele", "text": "Pagini ascunse pe toată insula: cheiul vechi, vizuina, faleza unde rădăcinile ies la suprafață. Douăsprezece stele de pe cer se aprind pe măsură ce le găsești."}
   ],
   "gallery_title": "De pe insulă",
   "gallery": [
@@ -94,7 +94,7 @@
     "boss_week": {"title": "Săptămâna căpeteniilor", "text": "O săptămână în care căpeteniile vin mai des decât de obicei."},
     "first_night": {"title": "O nouă primă noapte", "text": "Păzitorii noi întâlnesc un Uriaș în prima noapte și văd apoi soarele răsărind peste insulă."},
     "bridge_last": {"title": "Podul a ajuns la insulă", "text": "Toate cele șase deschideri sunt în picioare. Păzitorii le-au crescut cu ce i-au dat Rădăcinii."},
-    "chapter3": {"title": "Capitolul 3", "text": "Prologul e deja în grădină: Regina Rădăcinilor se poate opri pentru un Păzitor care i-a dat Rădăcinii. Restul nu are încă o dată."},
+    "chapter3": {"title": "Capitolul 3: Regina Rădăcinilor", "text": "Podul duce la insulița ei: barca lui Fennick, un cerc de pietre vechi și pagini noi din jurnalul lui. Dă-i Rădăcinii, și într-o noapte Regina se poate opri la marginea câmpului și doar să privească Inima."},
     "winter_hunts": {"title": "Vânători de iarnă", "text": "În fiecare săptămână, o nouă vânătoare după secretele grădinii."},
     "big_island": {"title": "Insula a crescut", "text": "De două ori mai lată, cu drumuri mai lungi, muzica ei și ploaie care îți atinge recoltele."},
     "friends": {"title": "Vietăți care au încredere în tine", "text": "Vrem să se vadă mai ușor, chiar din primele nopți, cum o vietate se schimbă din dușman în prieten."}
@@ -125,14 +125,14 @@
   ],
   "press_features_title": "Pe scurt",
   "press_features": [
-    "6 apărători, 3 arme cu abilități, o căpetenie la fiecare a 5-a noapte",
-    "37 de secrete ale poveștii pe insulă și un cer de noapte care le ține socoteala",
+    "6 apărători, 6 unelte de luptă și nopți cu căpetenii",
+    "Pagini ascunse ale poveștii pe insulă și un cer de noapte care le ține socoteala",
     "Zi și noapte: apusul e avertismentul, Răzmerița e miezul nopții",
-    "Vânători săptămânale și un obiectiv comun: un pod de rădăcini crescut de toți Păzitorii",
+    "Vânători săptămânale și un pod de rădăcini crescut de toți Păzitorii împreună",
     "Orice cumpărătură are un drum gratuit spre același lucru"
   ],
   "press_images_title": "Capturi de ecran",
-  "press_images_text": "Capturi din versiunea live (noiembrie 2026), fără interfață. Apasă pe o imagine pentru fișierul la mărime completă.",
+  "press_images_text": "Capturi din joc, fără interfață. Insula a crescut de când au fost făcute. Apasă pe o imagine pentru fișierul la mărime completă.",
   "press_icon": "Iconița jocului (PNG)",
   "press_hero": "Imagine lată (JPG)",
   "press_contact_title": "Contact",
