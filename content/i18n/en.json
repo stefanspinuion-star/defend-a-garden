@@ -91,11 +91,13 @@
     "chapter2": {"title": "Chapter 2: Whispers from Below", "text": "Fennick's Trail around the island, 17 new secrets, nights and a sky that keeps the Riot's clock."},
     "altar": {"title": "The garden asks for something back", "text": "Under the fifth pedestal you can give your crops to the Root. Favour changes how the Root Queen behaves."},
     "bridge_first": {"title": "The bridge of roots: first span", "text": "What every Keeper gives grows a bridge from the Old Pier towards the island on the horizon."},
-    "boss_week": {"title": "Boss week", "text": "More boss nights for new Keepers, so you meet them sooner."},
-    "first_night": {"title": "A smoother first night", "text": "Clearer first steps for new Keepers: the first seed, the first defender, the first dawn."},
-    "bridge_last": {"title": "The bridge can reach the island", "text": "The last of the six spans can grow no earlier than this date."},
-    "chapter3": {"title": "Chapter 3", "text": "What waits on the little island. Planned for late November."},
-    "winter_hunts": {"title": "Winter hunts", "text": "New weekly hunts for the secrets of the garden through December."}
+    "boss_week": {"title": "Boss week", "text": "A week when bosses come more often than usual."},
+    "first_night": {"title": "A new first night", "text": "New Keepers meet a Giant on their first night and see the sun rise over the island after it."},
+    "bridge_last": {"title": "The bridge has reached the island", "text": "All six spans stand. Keepers grew them with what they gave to the Root."},
+    "chapter3": {"title": "Chapter 3", "text": "The prologue is in the garden already: the Root Queen may stop for a Keeper who has given to the Root. The rest has no date yet."},
+    "winter_hunts": {"title": "Winter hunts", "text": "A new hunt for the secrets of the garden every week."},
+    "big_island": {"title": "The island has grown", "text": "Twice as wide, with longer roads, its own music, and rain that touches your crops."},
+    "friends": {"title": "Critters that trust you", "text": "We want the way a critter turns from a foe into a friend to be easier to see, from the very first nights."}
   },
   "codes_title": "Codes",
   "codes_lede": "Codes give small time-limited rewards. We post every new one here and in our Roblox community, so this list is always the real one.",

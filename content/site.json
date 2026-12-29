@@ -20,14 +20,16 @@
     {"key": "style_30", "price": 89}
   ],
   "roadmap": [
-    {"key": "chapter2", "status": "live", "date": "2026-10-18"},
-    {"key": "altar", "status": "live", "date": "2026-11-02"},
-    {"key": "bridge_first", "status": "next", "date": "2026-11-06"},
-    {"key": "boss_week", "status": "next", "date": "2026-11-09"},
-    {"key": "first_night", "status": "next"},
-    {"key": "bridge_last", "status": "planned", "date": "2026-11-23"},
+    {"key": "friends", "status": "planned"},
     {"key": "chapter3", "status": "planned"},
-    {"key": "winter_hunts", "status": "planned"}
+    {"key": "big_island", "status": "live", "date": "2026-12-29"},
+    {"key": "first_night", "status": "live", "date": "2026-12-28"},
+    {"key": "winter_hunts", "status": "live", "date": "2026-12-01"},
+    {"key": "bridge_last", "status": "live", "date": "2026-11-23"},
+    {"key": "boss_week", "status": "live", "date": "2026-11-09"},
+    {"key": "bridge_first", "status": "live", "date": "2026-11-06"},
+    {"key": "altar", "status": "live", "date": "2026-11-02"},
+    {"key": "chapter2", "status": "live", "date": "2026-10-18"}
   ],
   "chapterLive": 6,
   "ugc": [],

@@ -121,8 +121,8 @@ def body_roadmap(lang: str) -> str:
     rows = []
     for r in SITE["roadmap"]:
         loc = t["roadmap_items"][r["key"]]
-        when = fmt_date(r["date"], lang) if r.get("date") else t["status"][r["status"]]
-        rows.append(f'<li class="rm rm-{r["status"]}"><span class="rm-when">{e(when)}</span>'
+        when = fmt_date(r["date"], lang) if r.get("date") else ""  # the badge already says the status
+        rows.append(f'<li class="rm rm-{r["status"]}">' + (f'<span class="rm-when">{e(when)}</span>' if when else "") +
                     f'<span class="rm-badge">{e(t["status"][r["status"]])}</span>'
                     f'<h3>{e(loc["title"])}</h3><p>{rich(loc["text"])}</p></li>')
     return f"""

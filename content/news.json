@@ -1,6 +1,144 @@
 [
  {
   "v": 2,
+  "id": "the-island-has-grown",
+  "date": "2026-12-29",
+  "tag": "update",
+  "media": {
+   "img": "island-day"
+  },
+  "en": {
+   "title": "The island has grown: twice as wide, with its own music, rain you can see and a first sunrise",
+   "fennick": [
+    "I walked this shore every morning, and I would lose my way on it now. The island has stretched, as if it slept too long and finally woke.",
+    "The Heart is still where you left it. Everything around it has more room to grow."
+   ],
+   "main": [
+    {
+     "head": "Twice as wide",
+     "before": "",
+     "after": "",
+     "text": "The island is twice as wide now: longer roads, more open ground around your garden, the same Heart to guard."
+    },
+    {
+     "head": "The garden has its own music",
+     "before": "",
+     "after": "",
+     "text": "Day, night, the fight, the boss, victory and dawn each sound different. You can turn the music down in the Sound menu. The critters have voices of their own now too."
+    },
+    {
+     "head": "Rain that touches your crops",
+     "before": "",
+     "after": "",
+     "text": "When it rains, watch a drop land on a growing crop. When stars fall, one may land there as well."
+    },
+    {
+     "head": "A first night to remember",
+     "before": "",
+     "after": "",
+     "text": "New Keepers now meet a Giant on their very first night, and the night ends with the sun rising over the island."
+    }
+   ],
+   "more": [
+    "Blows with the rake have weight: your Keeper plants both feet and swings with the whole body.",
+    "The burrows size each night to how strong your garden has grown, so late nights stay a fair fight.",
+    "Tired? Tap the moon next to the horn before dusk for a quiet night: that night's critters have a quarter less health, for half the dawn bonus. Once every three nights.",
+    "The bottle at the Old Pier holds all seven of Fennick's letters again. More of them open as your best night grows.",
+    "Ripe crops hop out of the bed when you gather them.",
+    "On phones, the tip at the top stays readable while the night bar is up."
+   ],
+   "riddle": "The island grew, but the Heart did not move. Which of the two is holding the other?",
+   "question": "Where on the bigger island do you go first? Tell us on Discord."
+  },
+  "ro": {
+   "title": "Insula a crescut: de două ori mai lată, cu muzica ei, ploaie pe care o vezi și un prim răsărit",
+   "fennick": [
+    "Am mers pe țărmul ăsta în fiecare dimineață, iar acum m-aș rătăci pe el. Insula s-a întins, de parcă ar fi dormit prea mult și s-a trezit în sfârșit.",
+    "Inima e tot acolo unde ai lăsat-o. În jurul ei, totul are mai mult loc să crească."
+   ],
+   "main": [
+    {
+     "head": "De două ori mai lată",
+     "before": "",
+     "after": "",
+     "text": "Insula e acum de două ori mai lată: drumuri mai lungi, mai mult loc liber în jurul grădinii tale, aceeași Inimă de păzit."
+    },
+    {
+     "head": "Grădina are muzica ei",
+     "before": "",
+     "after": "",
+     "text": "Ziua, noaptea, lupta, căpetenia, victoria și zorii sună fiecare altfel. Poți da muzica mai încet din meniul Sunet. Și vietățile au acum vocile lor."
+    },
+    {
+     "head": "Ploaia îți atinge recoltele",
+     "before": "",
+     "after": "",
+     "text": "Când plouă, urmărește o picătură care cade pe o plantă în creștere. Când cad stele, una poate ajunge și ea acolo."
+    },
+    {
+     "head": "O primă noapte de ținut minte",
+     "before": "",
+     "after": "",
+     "text": "Păzitorii noi întâlnesc acum un Uriaș chiar în prima noapte, iar noaptea se încheie cu soarele care răsare peste insulă."
+    }
+   ],
+   "more": [
+    "Loviturile cu grebla au greutate: Păzitorul se proptește bine pe ambele picioare și lovește cu tot corpul.",
+    "Vizuinile potrivesc fiecare noapte cu puterea grădinii tale, așa că nopțile târzii rămân o luptă dreaptă.",
+    "Ești obosit? Atinge luna de lângă corn înainte de amurg pentru o noapte liniștită: vietățile din noaptea aceea au cu un sfert mai puțină viață, iar bonusul din zori e pe jumătate. O dată la trei nopți.",
+    "Sticla de la Cheiul Vechi are din nou toate cele șapte scrisori ale lui Fennick. Se deschid pe măsură ce crește recordul tău de nopți.",
+    "Recoltele coapte sar din strat când le culegi.",
+    "Pe telefoane, sfatul de sus rămâne lizibil cât timp e afișată bara nopții."
+   ],
+   "riddle": "Insula a crescut, dar Inima nu s-a mișcat. Care dintre ele o ține pe cealaltă?",
+   "question": "Unde mergi mai întâi pe insula mai mare? Spune-ne pe Discord."
+  },
+  "ru": {
+   "title": "Остров вырос: вдвое шире, со своей музыкой, живым дождём и первым рассветом",
+   "fennick": [
+    "Я ходил по этому берегу каждое утро, а теперь заблудился бы на нём. Остров потянулся, будто спал слишком долго и наконец проснулся.",
+    "Сердце там же, где ты его оставил. Просто всему вокруг стало просторнее расти."
+   ],
+   "main": [
+    {
+     "head": "Вдвое шире",
+     "before": "",
+     "after": "",
+     "text": "Остров стал вдвое шире: дороги длиннее, вокруг сада просторнее, а Сердце, которое надо беречь, всё то же."
+    },
+    {
+     "head": "У сада своя музыка",
+     "before": "",
+     "after": "",
+     "text": "День, ночь, бой, босс, победа и рассвет теперь звучат по-разному. Музыку можно сделать тише в меню «Звук». И у криттеров появились свои голоса."
+    },
+    {
+     "head": "Дождь касается урожая",
+     "before": "",
+     "after": "",
+     "text": "Когда идёт дождь, посмотри, как капля падает на растущий урожай. А в звездопад туда может упасть и звезда."
+    },
+    {
+     "head": "Первая ночь, которую запомнишь",
+     "before": "",
+     "after": "",
+     "text": "Новые Хранители теперь встречают Великана в первую же ночь, а кончается она восходом солнца над островом."
+    }
+   ],
+   "more": [
+    "Удары граблями стали весомее: Хранитель крепко встаёт на обе ноги и бьёт всем телом.",
+    "Норы подбирают каждую ночь под силу твоего сада, поэтому поздние ночи остаются честным боем.",
+    "Устал? До заката нажми на луну рядом с рогом, и ночь будет тихой: у криттеров на четверть меньше здоровья, а награда на рассвете вдвое меньше. Раз в три ночи.",
+    "В бутылке у Старого причала снова все семь писем Фенника. Они открываются, пока растёт твой рекорд ночей.",
+    "Спелый урожай сам выпрыгивает из грядки, когда его собираешь.",
+    "На телефоне подсказка вверху остаётся читаемой, пока видна полоса ночи."
+   ],
+   "riddle": "Остров вырос, а Сердце не сдвинулось. Кто из них кого держит?",
+   "question": "Куда ты пойдёшь первым делом на большом острове? Расскажи в Discord."
+  }
+ },
+ {
+  "v": 2,
   "id": "fennicks-belt",
   "date": "2026-12-18",
   "tag": "update",

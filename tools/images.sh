@@ -35,3 +35,6 @@ w "$S/2026-11-03-styles/final/seed_rain_pass.png"  pass-seed-rain 300
 ffmpeg -hide_banner -loglevel error -y -i "$S/2026-10-18-icon/final/icon_A_secrets.png" -vf "scale=64:64" "$O/favicon.png"
 cp "$S/2026-10-18-icon/final/icon_A_secrets.png" "$P/icon.png"
 echo "images done"
+
+# The x2 island by day (2026-12-29), the news post "the island has grown".
+ffmpeg -hide_banner -loglevel error -y -i "$S/2026-12-29-face/raw/8_tree.png" -vf "scale=1216:684:force_original_aspect_ratio=increase,crop=1216:684" -c:v libwebp -quality 82 "$O/island-day.webp"

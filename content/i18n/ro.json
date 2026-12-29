@@ -91,11 +91,13 @@
     "chapter2": {"title": "Capitolul 2: Șoapte de dedesubt", "text": "Cărarea lui Fennick în jurul insulei, 17 secrete noi, nopți și un cer care ține ceasul Răzmeriței."},
     "altar": {"title": "Grădina cere ceva înapoi", "text": "Sub al cincilea piedestal îi poți da recoltele Rădăcinii. Bunăvoința schimbă felul în care se poartă Regina Rădăcinilor."},
     "bridge_first": {"title": "Podul de rădăcini: prima deschidere", "text": "Ce dă fiecare Păzitor crește un pod de la Cheiul Vechi spre insula de la orizont."},
-    "boss_week": {"title": "Săptămâna căpeteniilor", "text": "Mai multe nopți cu căpetenii pentru Păzitorii noi, ca să le întâlnească mai devreme."},
-    "first_night": {"title": "O primă noapte mai ușoară", "text": "Primii pași mai clari pentru Păzitorii noi: prima sămânță, primul apărător, primii zori."},
-    "bridge_last": {"title": "Podul poate ajunge la insulă", "text": "Ultima din cele șase deschideri nu poate crește înainte de această dată."},
-    "chapter3": {"title": "Capitolul 3", "text": "Ce așteaptă pe insuliță. Planificat pentru sfârșitul lui noiembrie."},
-    "winter_hunts": {"title": "Vânători de iarnă", "text": "Noi vânători săptămânale după secretele grădinii, toată luna decembrie."}
+    "boss_week": {"title": "Săptămâna căpeteniilor", "text": "O săptămână în care căpeteniile vin mai des decât de obicei."},
+    "first_night": {"title": "O nouă primă noapte", "text": "Păzitorii noi întâlnesc un Uriaș în prima noapte și văd apoi soarele răsărind peste insulă."},
+    "bridge_last": {"title": "Podul a ajuns la insulă", "text": "Toate cele șase deschideri sunt în picioare. Păzitorii le-au crescut cu ce i-au dat Rădăcinii."},
+    "chapter3": {"title": "Capitolul 3", "text": "Prologul e deja în grădină: Regina Rădăcinilor se poate opri pentru un Păzitor care i-a dat Rădăcinii. Restul nu are încă o dată."},
+    "winter_hunts": {"title": "Vânători de iarnă", "text": "În fiecare săptămână, o nouă vânătoare după secretele grădinii."},
+    "big_island": {"title": "Insula a crescut", "text": "De două ori mai lată, cu drumuri mai lungi, muzica ei și ploaie care îți atinge recoltele."},
+    "friends": {"title": "Vietăți care au încredere în tine", "text": "Vrem să se vadă mai ușor, chiar din primele nopți, cum o vietate se schimbă din dușman în prieten."}
   },
   "codes_title": "Coduri",
   "codes_lede": "Codurile dau recompense mici, pe timp limitat. Fiecare cod nou îl publicăm aici și în comunitatea de pe Roblox, așa că lista e mereu cea adevărată.",
